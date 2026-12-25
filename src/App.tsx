@@ -23,41 +23,9 @@ type Project = {
 const projects: Project[] = [
   {
     number: '01',
-    name: 'AI Reliability Lab',
-    category: 'AI ENGINEERING / EVALUATION',
-    description: 'A platform concept for evaluating AI systems with repeatable tests, quality checks, and visibility into latency and cost.',
-    stack: ['Python', 'FastAPI', 'React', 'TypeScript'],
-    icon: Sparkles,
-    image: '/ai-reliability-lab.png',
-    accent: 'violet',
-    status: 'In progress',
-    details: [
-      'Designed around repeatable evaluation runs and side-by-side model comparisons.',
-      'Planned regression checks to help surface changes in output quality.',
-      'Intended to make quality, latency, and cost easier to inspect together.',
-    ],
-  },
-  {
-    number: '02',
-    name: 'TaskForge',
-    category: 'BACKEND / DISTRIBUTED SYSTEMS',
-    description: 'A distributed job-processing project focused on worker coordination, reliable retries, and operational visibility.',
-    stack: ['Go', 'PostgreSQL', 'Redis', 'Docker'],
-    icon: Layers3,
-    image: '/taskforge-dashboard.png',
-    accent: 'mint',
-    status: 'In progress',
-    details: [
-      'Designed around concurrent workers and persistent job tracking.',
-      'Planned retry policies, worker heartbeats, and recovery for abandoned jobs.',
-      'Includes a proposed dashboard and load tests for throughput and latency.',
-    ],
-  },
-  {
-    number: '03',
     name: 'Meta',
     category: 'ROBOTICS MANUFACTURING / CONTINGENT WITH FS STUDIO',
-    description: 'Dec 2026 – Present. Supporting robotic hardware assembly, integration, and testing in a production environment.',
+    description: 'Supporting robotic hardware assembly, integration, and testing in a production environment.',
     stack: ['Robotics', 'Hardware Integration', 'Diagnostics', 'Functional Testing'],
     icon: Bot,
     accent: 'violet',
@@ -71,7 +39,7 @@ const projects: Project[] = [
     ],
   },
   {
-    number: '04',
+    number: '02',
     name: 'FinQuantum Dashboard',
     category: 'FULL-STACK DEVELOPMENT / INTERNSHIP',
     description: 'Improved a reporting dashboard and helped translate product requirements into practical full-stack features.',
@@ -88,6 +56,40 @@ const projects: Project[] = [
       'Project preview unavailable because the work is covered by a signed NDA.',
     ],
   },
+  {
+    number: '03',
+    name: 'AI Reliability Lab',
+    category: 'AI ENGINEERING / EVALUATION',
+    description: 'A platform concept for evaluating AI systems with repeatable tests, quality checks, and visibility into latency and cost.',
+    stack: ['Python', 'FastAPI', 'React', 'TypeScript'],
+    icon: Sparkles,
+    image: '/ai-reliability-lab.png',
+    accent: 'violet',
+    status: 'In progress',
+    details: [
+      'Designed around repeatable evaluation runs and side-by-side model comparisons.',
+      'Planned regression checks to help surface changes in output quality.',
+      'Intended to make quality, latency, and cost easier to inspect together.',
+    ],
+  },
+  {
+    number: '04',
+    name: 'TaskForge',
+    category: 'BACKEND / DISTRIBUTED SYSTEMS',
+    description: 'A distributed job-processing project focused on worker coordination, reliable retries, and operational visibility.',
+    stack: ['Go', 'PostgreSQL', 'Redis', 'Docker'],
+    icon: Layers3,
+    image: '/taskforge-dashboard.png',
+    accent: 'mint',
+    status: 'In progress',
+    details: [
+      'Designed around concurrent workers and persistent job tracking.',
+      'Planned retry policies, worker heartbeats, and recovery for abandoned jobs.',
+      'Includes a proposed dashboard and load tests for throughput and latency.',
+    ],
+  },
+  
+  
 ]
 
 const skills = [
@@ -142,7 +144,7 @@ function App() {
             <div className="eyebrow"><span className="status-dot" /> OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES</div>
             <h1>Building software<br />with <span className="gradient-text">purpose.</span></h1>
             <p className="hero-intro">
-              I’m Sett — a computer science graduate who enjoys turning complex problems into useful, reliable software.
+              Hi, I'm Sett, a computer science graduate who enjoys turning complex problems into useful, reliable software.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <ArrowDownRight size={17} /></a>
