@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
-  Menu, X, Code2, Layers3, Sparkles, Database,
+  Menu, X, Code2, Layers3, Sparkles, Database, Bot,
   CheckCircle2
 } from 'lucide-react'
 
@@ -16,6 +16,8 @@ type Project = {
   accent: string
   status: string
   details: string[]
+  experience?: boolean
+  nda?: boolean
 }
 
 const projects: Project[] = [
@@ -53,6 +55,23 @@ const projects: Project[] = [
   },
   {
     number: '03',
+    name: 'Meta',
+    category: 'ROBOTICS MANUFACTURING / CONTINGENT WITH FS STUDIO',
+    description: 'Dec 2026 – Present. Supporting robotic hardware assembly, integration, and testing in a production environment.',
+    stack: ['Robotics', 'Hardware Integration', 'Diagnostics', 'Functional Testing'],
+    icon: Bot,
+    accent: 'violet',
+    status: 'Current',
+    experience: true,
+    nda: true,
+    details: [
+      'Supported the assembly, integration, and functional testing of robotic hardware and electromechanical systems in a production environment.',
+      'Utilized software tools and diagnostic interfaces to troubleshoot hardware-software integration issues, validate system functionality, and support robotics performance testing.',
+      'Project preview unavailable because the work is covered by a signed NDA.',
+    ],
+  },
+  {
+    number: '04',
     name: 'FinQuantum Dashboard',
     category: 'FULL-STACK DEVELOPMENT / INTERNSHIP',
     description: 'Improved a reporting dashboard and helped translate product requirements into practical full-stack features.',
@@ -60,6 +79,8 @@ const projects: Project[] = [
     icon: Database,
     accent: 'blue',
     status: 'Internship',
+    experience: true,
+    nda: true,
     details: [
       'Implemented reporting UI and reusable React hooks.',
       'Improved report loading time by about 33% through server-side caching.',
@@ -178,20 +199,20 @@ function App() {
               return (
                 <article className={`project-card accent-${project.accent}`} key={project.number}>
                   <div className="project-card-top">
-                    <span className="project-number">{project.number} / 03</span>
-                    <span className={`project-status ${project.status === 'Internship' ? 'status-complete' : ''}`}>{project.status === 'Internship' && <CheckCircle2 size={12} />}{project.status}</span>
+                    <span className="project-number">{project.number} / {String(projects.length).padStart(2, '0')}</span>
+                    <span className={`project-status ${project.experience ? 'status-complete' : ''}`}>{project.status === 'Internship' && <CheckCircle2 size={12} />}{project.status}</span>
                   </div>
                   <div className={`project-art ${project.image ? 'project-art-image' : ''}`}>
                     {project.image && <img className="project-screenshot" src={project.image} alt={`${project.name} dashboard preview`} />}
                     <div className="art-grid" />
                     {!project.image && <div className="art-icon"><Icon size={27} strokeWidth={1.5} /></div>}
-                    {project.number === '03' && <div className="nda-overlay"><span>PREVIEW UNAVAILABLE</span><b>Signed NDA</b></div>}
+                    {project.nda && <div className="nda-overlay"><span>PREVIEW UNAVAILABLE</span><b>Signed NDA</b></div>}
                   </div>
                   <div className="project-category">{project.category}</div>
                   <h3>{project.name}</h3>
                   <p className="project-description">{project.description}</p>
                   <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                  <button className="project-link" onClick={() => setActiveProject(project)}>{project.status === 'Internship' ? 'View project overview' : 'View project overview'} <ArrowUpRight size={15} /></button>
+                  <button className="project-link" onClick={() => setActiveProject(project)}>{project.experience ? 'View experience overview' : 'View project overview'} <ArrowUpRight size={15} /></button>
                 </article>
               )
             })}
@@ -269,12 +290,12 @@ function App() {
           <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <button className="modal-close" onClick={() => setActiveProject(null)} aria-label="Close project details"><X size={19} /></button>
             <div className="section-kicker">{activeProject.number} / {activeProject.category}</div>
-            <div className="modal-title-row"><h2 id="modal-title">{activeProject.name}</h2><span className={`project-status ${activeProject.status === 'Internship' ? 'status-complete' : ''}`}>{activeProject.status}</span></div>
+            <div className="modal-title-row"><h2 id="modal-title">{activeProject.name}</h2><span className={`project-status ${activeProject.experience ? 'status-complete' : ''}`}>{activeProject.status}</span></div>
             <p className="modal-description">{activeProject.description}</p>
-            <div className="modal-detail-label">{activeProject.status === 'Internship' ? 'CONTRIBUTIONS & IMPACT' : 'SCOPE & DIRECTION'}</div>
+            <div className="modal-detail-label">{activeProject.experience ? 'CONTRIBUTIONS & IMPACT' : 'SCOPE & DIRECTION'}</div>
             <ul className="modal-details">{activeProject.details.map((detail) => <li key={detail}><span><CheckCircle2 size={16} /></span>{detail}</li>)}</ul>
             <div className="modal-stack">{activeProject.stack.map((item) => <span key={item}>{item}</span>)}</div>
-            {activeProject.status !== 'Internship' && <p className="modal-footnote">This project is in progress. The overview describes its current direction, not a claim that every listed feature is complete.</p>}
+            {!activeProject.experience && <p className="modal-footnote">This project is in progress. The overview describes its current direction, not a claim that every listed feature is complete.</p>}
             <button className="button button-primary modal-done" onClick={() => setActiveProject(null)}>Close overview <X size={15} /></button>
           </section>
         </div>
