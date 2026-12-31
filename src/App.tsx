@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
-  Menu, X, Code2, CheckCircle2
+  Menu, X, Code2, CheckCircle2, Play, Pause, RotateCcw
 } from 'lucide-react'
 import { usePortfolioMotion } from './usePortfolioMotion'
 import { usePhoneTilt } from './usePhoneTilt'
 import { initChapterNav } from './chapterNav'
+import { mountHighlights } from './highlights'
 import {
   about, contact, experiences, footer, games, hero, modal, nav, projects, site, skills, skillsSection, work,
   type Project,
@@ -22,6 +23,8 @@ function App() {
   const phoneRef = useRef<HTMLDivElement>(null)
   usePhoneTilt(phoneRef)
   useEffect(() => initChapterNav(shellRef.current!), [])
+  const highlightsRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => mountHighlights(highlightsRef.current!, { autoplay: true, pill: 'desktop-only' }), [])
 
   const closeMenu = () => setMenuOpen(false)
   const email = site.email
@@ -184,27 +187,45 @@ function App() {
 
         <section className="work-section section-wrap" id="games">
           <div className="section-heading">
-            <div><div className="section-kicker">03 / {work.kickerSuffix}</div><h2>{work.gamesHeading}<span className="heading-period">.</span></h2></div>
+            <div><div className="section-kicker">03 / {work.kickerSuffix}</div><h2 id="games-heading">{work.gamesHeading}<span className="heading-period">.</span></h2></div>
           </div>
-          <div className="project-grid">
-            {games.map((game, index) => (
-              <article className="project-card accent-violet" key={game.title}>
-                <div className="project-card-top">
-                  <span className="project-number">{pad(index + 1)} / {pad(games.length)}</span>
-                </div>
-                <div className="project-art project-art-image">
-                  <img className="project-screenshot" src={game.image} alt={game.title} />
-                  <div className="art-grid" />
-                </div>
-                <h3>{game.title}</h3>
-                {game.description && <p className="project-description">{game.description}</p>}
-                {game.stack.length > 0 && <div className="tag-list">{game.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>}
-                <div className="project-links">
-                  <a className="project-link" href={game.playUrl} target="_blank" rel="noreferrer">{work.play} <ArrowUpRight size={15} /></a>
-                  <a className="project-link" href={game.codeUrl} target="_blank" rel="noreferrer">{work.code} <ArrowUpRight size={15} /></a>
-                </div>
-              </article>
-            ))}
+          <div className="highlights" ref={highlightsRef} role="region" aria-roledescription="carousel" aria-labelledby="games-heading">
+            <div className="highlights-scroller" data-hl-scroller tabIndex={0}>
+              <div className="highlights-track">
+                {games.map((game, index) => (
+                  <div className="highlights-item" data-hl-item key={game.title} role="group" aria-roledescription="slide" aria-label={`${index + 1} / ${games.length}`}>
+                    <article className="project-card highlight-card accent-violet">
+                      <div className="project-card-top" data-hl-copy>
+                        <span className="project-number">{pad(index + 1)} / {pad(games.length)}</span>
+                      </div>
+                      <div className="project-art project-art-image">
+                        <img className="project-screenshot" src={game.image} alt={game.title} />
+                        <div className="art-grid" />
+                      </div>
+                      <h3 data-hl-copy>{game.title}</h3>
+                      {game.description && <p className="project-description" data-hl-copy>{game.description}</p>}
+                      {game.stack.length > 0 && <div className="tag-list" data-hl-copy>{game.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>}
+                      <div className="project-links" data-hl-copy>
+                        <a className="project-link" href={game.playUrl} target="_blank" rel="noreferrer">{work.play} <ArrowUpRight size={15} /></a>
+                        <a className="project-link" href={game.codeUrl} target="_blank" rel="noreferrer">{work.code} <ArrowUpRight size={15} /></a>
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="highlights-controls">
+              <div className="highlights-dots" role="group" aria-labelledby="games-heading">
+                {games.map((game) => (
+                  <button className="highlights-dot" data-hl-dot key={game.title} aria-label={game.title}><span className="hl-track"><span className="hl-fill" data-hl-fill /></span></button>
+                ))}
+              </div>
+              <button className="highlights-play" data-hl-play aria-label="Play">
+                <Play className="hl-icon-play" size={18} fill="currentColor" strokeWidth={0} />
+                <Pause className="hl-icon-pause" size={18} fill="currentColor" strokeWidth={0} />
+                <RotateCcw className="hl-icon-replay" size={18} strokeWidth={2.4} />
+              </button>
+            </div>
           </div>
         </section>
 
