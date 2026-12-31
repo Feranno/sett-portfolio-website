@@ -4,6 +4,7 @@ import {
   Menu, X, Code2, CheckCircle2
 } from 'lucide-react'
 import { usePortfolioMotion } from './usePortfolioMotion'
+import { usePhoneTilt } from './usePhoneTilt'
 import { initChapterNav } from './chapterNav'
 import {
   about, contact, experiences, footer, games, hero, modal, nav, projects, site, skills, skillsSection, work,
@@ -18,6 +19,8 @@ function App() {
   const [copied, setCopied] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
   usePortfolioMotion(shellRef)
+  const phoneRef = useRef<HTMLDivElement>(null)
+  usePhoneTilt(phoneRef)
   useEffect(() => initChapterNav(shellRef.current!), [])
 
   const closeMenu = () => setMenuOpen(false)
@@ -79,7 +82,20 @@ function App() {
             </div>
           </div>
           <div className="hero-visual" aria-label={hero.photoAria}>
-            <div className="profile-photo-frame"><img src="/sett-profile.JPG" alt={hero.photoAlt} className="profile-photo" /></div>
+            <div className="phone" ref={phoneRef}>
+              <div className="phone-body">
+                <span className="phone-button phone-button-action" />
+                <span className="phone-button phone-button-up" />
+                <span className="phone-button phone-button-down" />
+                <span className="phone-button phone-button-power" />
+                <div className="phone-screen">
+                  <img src="/sett-profile.JPG" alt={hero.photoAlt} className="phone-shot phone-shot-photo" />
+                  <img src="/ai-reliability-lab.png" alt="" className="phone-shot phone-shot-project" />
+                  <span className="phone-island" />
+                  <span className="phone-home-bar" />
+                </div>
+              </div>
+            </div>
             <div className="visual-grid" />
             <div className="orbit orbit-outer" />
             <div className="orbit orbit-inner" />
