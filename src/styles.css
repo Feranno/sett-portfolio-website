@@ -55,8 +55,8 @@ img{display:block;width:100%;max-width:var(--content-width);height:auto;border-r
 .home .intro{margin-bottom:3rem}
 .home-card{display:flex;flex-direction:column-reverse;gap:1.5rem}
 .home-text{min-width:0;flex:1}
-.home-photo{width:100%;max-width:320px;align-self:center;aspect-ratio:3/4;object-fit:cover;object-position:center 60%;border:1px solid rgba(255,255,255,.055);box-shadow:var(--btn-up)}
-@media (min-width:900px){.home .home-card{flex-direction:row;align-items:stretch;gap:3rem;max-width:1000px}.home-photo{width:300px;max-width:none;flex:none;align-self:stretch;aspect-ratio:auto;height:auto}}
+.home-photo{width:100%;max-width:220px;align-self:center;aspect-ratio:3/4;object-fit:cover;object-position:center 68%;border:1px solid rgba(255,255,255,.055);box-shadow:var(--btn-up)}
+@media (min-width:900px){.home .home-card{flex-direction:row;align-items:stretch;gap:3rem;max-width:1000px}.home-photo{width:240px;max-width:none;flex:none;align-self:center}}
 .home .row{display:flex;flex-flow:row wrap;justify-content:center;gap:.5rem 1rem;margin-bottom:1.5rem}
 @media (min-width:640px){.home .row{justify-content:space-between;gap:0}}
 .page.home-page{justify-content:center}
