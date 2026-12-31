@@ -141,10 +141,13 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .modal-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; }.modal-title-row h2 { font-size: 27px; }.modal-description { color: #a0a8b4; font-size: 12px; line-height: 1.9; margin: 16px 0 24px; }
 .modal-detail-label { color: #7f8c78; font-size: 9px; }.modal-details { display: flex; flex-direction: column; gap: 14px; padding: 0; margin: 17px 0 22px; list-style: none; }.modal-details li { display: flex; gap: 10px; align-items: flex-start; color: #c2c8d1; font-size: 11px; line-height: 1.8; }.modal-details li > span { color: var(--green); padding-top: 2px; }.modal-stack { margin-top: 20px; }.modal-done { margin-top: 24px; }
 
-@media (max-width: 900px) {
-  .section-wrap, .topbar { width: min(100% - 44px, 720px); }
+/* Menu switch sits above the 900px layout break: the five-link row needs about 920px. */
+@media (max-width: 1000px) {
   .mobile-menu { display: grid; place-items: center; color: #d5dbe3; cursor: pointer; }
   .nav { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 15px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: 9px; background: #12161b; box-shadow: 0 20px 45px rgba(0,0,0,.35); }.nav.nav-open { display: flex; }.nav a { padding: 13px 8px; }.nav .nav-contact { justify-content: center; margin-top: 7px; }
+}
+@media (max-width: 900px) {
+  .section-wrap, .topbar { width: min(100% - 44px, 720px); }
   .hero { grid-template-columns: 1fr; padding-top: 75px; gap: 10px; }
   .hero-copy { max-width: 650px; }.hero-visual { min-height: 350px; width: min(530px, 100%); justify-self: center; margin-top: 8px; }.scroll-cue { bottom: 12px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.project-card:last-child { grid-column: span 2; }.project-card:last-child .project-description { min-height: auto; }
