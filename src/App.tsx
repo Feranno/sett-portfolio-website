@@ -41,7 +41,7 @@ function App() {
       <header className="topbar">
         <span className="nav-glass" aria-hidden="true" />
         <a className="brand" href="#home" aria-label={site.brandAria} onClick={closeMenu}>
-          <span className="brand-mark">S<span>.</span></span>
+          <span className="brand-mark">{site.brandMark}<span>{site.brandDot}</span></span>
           <span className="brand-name">{site.brandName}</span>
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>
@@ -93,16 +93,13 @@ function App() {
                 <span className="window-lock">{hero.codeBadge}</span>
               </div>
               <div className="code-lines">
-                <div><span className="line-no">01</span><span className="syntax-purple">const</span> <span className="syntax-blue">engineer</span> = {'{'}</div>
-                <div><span className="line-no">02</span>&nbsp;&nbsp;focus: <span className="syntax-green">'full-stack'</span>,</div>
-                <div><span className="line-no">03</span>&nbsp;&nbsp;mindset: <span className="syntax-green">'keep learning'</span>,</div>
-                <div><span className="line-no">04</span>&nbsp;&nbsp;quality: <span className="syntax-orange">true</span>,</div>
-                <div><span className="line-no">05</span>&nbsp;&nbsp;curiosity: <span className="syntax-orange">Infinity</span></div>
-                <div><span className="line-no">06</span>{'}'}</div>
-                <div className="code-spacer"><span className="line-no">07</span></div>
-                <div><span className="line-no">08</span><span className="syntax-purple">while</span> (learning) {'{'}</div>
-                <div><span className="line-no">09</span>&nbsp;&nbsp;buildSomethingUseful()</div>
-                <div><span className="line-no">10</span>{'}'}<span className="cursor" /></div>
+                {hero.codeLines.map((parts, index) => (
+                  <div className={parts.length ? undefined : 'code-spacer'} key={index}>
+                    <span className="line-no">{pad(index + 1)}</span>
+                    {parts.map((part, n) => part.c ? <span className={part.c} key={n}>{part.t}</span> : part.t)}
+                    {index === hero.codeLines.length - 1 && <span className="cursor" />}
+                  </div>
+                ))}
               </div>
               <div className="window-footer"><span><span className="tiny-green" /> {hero.codeFooterStatus}</span><span>{hero.codeFooterLang}</span></div>
             </div>
@@ -129,8 +126,7 @@ function App() {
                   </div>
                   <div className="experience-meta">
                     {job.date && <span className="experience-date">{job.date}</span>}
-                    <span className="project-status status-complete">{job.status === 'Internship' && <CheckCircle2 size={12} />}{job.status}</span>
-                    {job.nda && <span className="experience-nda">{work.signedNda}</span>}
+                                        {job.nda && <span className="experience-nda">{work.signedNda}</span>}
                   </div>
                 </div>
                 <div className="project-category">{job.category}</div>
@@ -251,7 +247,7 @@ function App() {
       </main>
 
       <footer className="footer section-wrap">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark">S<span>.</span></span><span className="brand-name">{site.brandName}</span></a>
+        <a className="brand footer-brand" href="#home"><span className="brand-mark">{site.brandMark}<span>{site.brandDot}</span></span><span className="brand-name">{site.brandName}</span></a>
         <span className="footer-copy">{footer.copy}<span>{footer.year}</span></span>
         <div className="social-links">
           <a href={site.githubUrl} target="_blank" rel="noreferrer" aria-label={footer.githubAria}><Github size={17} /></a>

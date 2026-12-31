@@ -6,7 +6,6 @@ export type Experience = {
   summary: string
   points: string[]
   stack: string[]
-  status: string
   nda?: boolean
 }
 
@@ -37,6 +36,8 @@ export const site = {
   linkedinUrl: 'https://www.linkedin.com/in/settpainghtin',
   brandName: 'SETT PAING HTIN',
   brandAria: 'Sett Paing Htin home',
+  brandMark: 'S',
+  brandDot: '.',
 }
 
 export const nav = {
@@ -66,6 +67,18 @@ export const hero = {
   codeFile: 'developer.ts',
   codeBadge: 'TS',
   codeFooterStatus: 'All systems operational',
+  codeLines: [
+    [{ t: 'const', c: 'syntax-purple' }, { t: ' ' }, { t: 'engineer', c: 'syntax-blue' }, { t: ' = {' }],
+    [{ t: '\u00a0\u00a0focus: ' }, { t: "'full-stack'", c: 'syntax-green' }, { t: ',' }],
+    [{ t: '\u00a0\u00a0mindset: ' }, { t: "'keep learning'", c: 'syntax-green' }, { t: ',' }],
+    [{ t: '\u00a0\u00a0quality: ' }, { t: 'true', c: 'syntax-orange' }, { t: ',' }],
+    [{ t: '\u00a0\u00a0curiosity: ' }, { t: 'Infinity', c: 'syntax-orange' }],
+    [{ t: '}' }],
+    [],
+    [{ t: 'while', c: 'syntax-purple' }, { t: ' (learning) {' }],
+    [{ t: '\u00a0\u00a0buildSomethingUseful()' }],
+    [{ t: '}' }],
+  ] as { t: string; c?: string }[][],
   codeFooterLang: 'UTF-8   TypeScript',
 }
 
@@ -89,7 +102,6 @@ export const experiences: Experience[] = [
     category: 'ROBOTICS MANUFACTURING / CONTINGENT WITH FS STUDIO',
     summary: 'Supporting robotic hardware assembly, integration, and testing in a production environment.',
     stack: ['Robotics', 'Hardware Integration', 'Diagnostics', 'Functional Testing'],
-    status: 'Current',
     nda: true,
     points: [
       'Supported the assembly, integration, and functional testing of robotic hardware and electromechanical systems in a production environment.',
@@ -101,7 +113,6 @@ export const experiences: Experience[] = [
     category: 'FULL-STACK DEVELOPMENT / INTERNSHIP',
     summary: 'Improved a reporting dashboard and helped translate product requirements into practical full-stack features.',
     stack: ['JavaScript', 'TypeScript', 'Remix', 'React', 'MongoDB'],
-    status: 'Internship',
     nda: true,
     points: [
       'Implemented reporting UI and reusable React hooks.',
