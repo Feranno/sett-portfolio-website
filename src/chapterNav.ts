@@ -6,7 +6,7 @@
 //   slides to it. Cross-fades are pure CSS (animation-timeline: view()).
 // No scroll listeners: three IntersectionObservers and one ResizeObserver.
 
-const CHAPTERS = ['home', 'work', 'about', 'skills', 'contact'] as const
+const CHAPTERS = ['home', 'work', 'projects', 'games', 'about', 'skills', 'contact'] as const
 type Chapter = (typeof CHAPTERS)[number]
 
 export function initChapterNav(shell: HTMLElement, scroller: HTMLElement | null = null): () => void {
