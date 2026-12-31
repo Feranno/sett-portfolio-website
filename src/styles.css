@@ -87,12 +87,11 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .heading-period { color: var(--green); }
 .section-heading > p { max-width: 350px; margin: 0 0 3px; font-size: 11px; color: #9299a6; line-height: 1.9; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
-.project-card, .experience-item { min-width: 0; padding: 16px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); border: 1px solid var(--border); border-radius: 11px; transition: transform .25s, border-color .25s; }
+.project-card, .experience-item { display: flex; flex-direction: column; min-width: 0; padding: 16px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); border: 1px solid var(--border); border-radius: 11px; transition: transform .25s, border-color .25s; }
 .project-card:hover, .experience-item:hover { transform: translateY(-4px); border-color: rgba(255,255,255,.18); }
 .project-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .project-number { font-size: 8px; color: #717986; }
 .project-status { display: inline-flex; align-items: center; gap: 4px; font-size: 8px; color: #c6b5ff; background: rgba(164,141,255,.1); border: 1px solid rgba(164,141,255,.15); padding: 5px 7px; border-radius: 4px; white-space: nowrap; }
-.project-status.status-complete { color: #b8f28c; background: rgba(184,242,140,.08); border-color: rgba(184,242,140,.14); }
 .project-art { position: relative; display: grid; place-items: center; height: 152px; margin: 17px 0 20px; overflow: hidden; background: #101419; border: 1px solid rgba(255,255,255,.055); border-radius: 7px; }
 .art-grid { opacity: .6; background-size: 22px 22px; }
 .mini-metric { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 4px; padding: 7px 9px; background: rgba(20,24,30,.93); border: 1px solid rgba(255,255,255,.1); border-radius: 5px; font-family: var(--mono); }.mini-metric span { color: #727b88; font-size: 7px; letter-spacing: .6px; }.mini-metric b { font-size: 9px; font-weight: 400; color: #c9b8ff; }.metric-a { left: 10px; top: 22px; }.metric-b { right: 9px; bottom: 18px; }
@@ -144,6 +143,8 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 
 @media (max-width: 900px) {
   .section-wrap, .topbar { width: min(100% - 44px, 720px); }
+  .mobile-menu { display: grid; place-items: center; color: #d5dbe3; cursor: pointer; }
+  .nav { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 15px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: 9px; background: #12161b; box-shadow: 0 20px 45px rgba(0,0,0,.35); }.nav.nav-open { display: flex; }.nav a { padding: 13px 8px; }.nav .nav-contact { justify-content: center; margin-top: 7px; }
   .hero { grid-template-columns: 1fr; padding-top: 75px; gap: 10px; }
   .hero-copy { max-width: 650px; }.hero-visual { min-height: 350px; width: min(530px, 100%); justify-self: center; margin-top: 8px; }.scroll-cue { bottom: 12px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }.project-card:last-child { grid-column: span 2; }.project-card:last-child .project-description { min-height: auto; }
@@ -151,8 +152,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 }
 @media (max-width: 620px) {
   .section-wrap, .topbar { width: calc(100% - 36px); }
-  .topbar { height: 70px; }.brand-name { font-size: 9px; }.mobile-menu { display: grid; place-items: center; color: #d5dbe3; cursor: pointer; }
-  .nav { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 15px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid var(--border); border-radius: 9px; background: #12161b; box-shadow: 0 20px 45px rgba(0,0,0,.35); }.nav.nav-open { display: flex; }.nav a { padding: 13px 8px; }.nav .nav-contact { justify-content: center; margin-top: 7px; }
+  .topbar { height: 70px; }.brand-name { font-size: 9px; }
   .hero { min-height: auto; padding: 68px 0 70px; }.eyebrow { font-size: 8px; letter-spacing: .7px; }h1 { font-size: clamp(45px, 13vw, 63px); letter-spacing: -3.3px; margin-top: 25px; }.hero-intro { font-size: 12px; line-height: 1.85; }.hero-meta { gap: 15px; margin-top: 34px; }.meta-item { font-size: 9px; }.meta-label { font-size: 7px; }
   .hero-visual { min-height: 300px; margin-top: 15px; }.code-window { width: min(355px, 93%); }.code-lines { font-size: 9px; padding: 16px 10px; }.line-no { width: 25px; }.orbit-outer { width: 300px; height: 180px; }.orbit-inner { width: 250px; height: 140px; }.floating-chip { font-size: 8px; padding: 8px 9px; }.chip-top { top: 15px; left: 0; }.chip-bottom { bottom: 15px; right: 0; }
   .work-section, .about-section, .skills-section { padding-top: 65px; padding-bottom: 65px; }.section-heading { align-items: flex-start; flex-direction: column; gap: 15px; margin-bottom: 25px; }.section-heading > p { max-width: 100%; }.section-kicker { font-size: 9px; }.project-grid { grid-template-columns: 1fr; gap: 12px; }.project-card:last-child { grid-column: auto; }.project-art { height: 165px; }.project-description { min-height: auto; }.project-card { padding: 15px; }
@@ -194,7 +194,6 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .modal-details li { font-size: 14px; }
 .button { font-size: 12px; }
 
-/* Project and game screenshots inside .project-art. */
 .profile-photo-frame { position: absolute; right: 0; top: 0; width: 250px; height: 305px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; transform: rotate(3deg); z-index: 10; box-shadow: 0 25px 70px rgba(0,0,0,.38); isolation: isolate; }
 .profile-photo { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 35%; filter: saturate(.82) brightness(.84); }
 .photo-caption { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 5px; padding: 11px 9px; background: linear-gradient(transparent, rgba(5,7,9,.92)); color: #f2f4f7; font: 8px var(--mono); letter-spacing: .5px; white-space: nowrap; }
@@ -202,6 +201,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .hero-visual .code-window { transform: rotate(-2deg) translate(-18px, 36px); }
 .hero-visual .chip-top { left: 8px; top: 42px; }
 .hero-visual .chip-bottom { right: -4px; bottom: 8px; }
+/* Project and game screenshots inside .project-art. */
 .project-art-image { background: #0e1218; }
 .project-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; opacity: .96; transition: transform .4s ease, opacity .3s ease; }
 .project-card:hover .project-screenshot { transform: scale(1.035); opacity: 1; }
@@ -238,7 +238,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 [data-motion] .project-art.motion-in > :is(.project-screenshot, .art-grid, .art-icon) { animation: art-rise 320ms ease-out var(--motion-delay, 0ms) backwards; }
 [data-motion] .education-card.motion-in, [data-motion] .skills-icon.motion-in { animation: accent-rise 240ms ease-out backwards; }
 
-/* Content restructure: experience list and card link rows */
+/* Experience list and card link rows */
 .experience-list { display: flex; flex-direction: column; gap: 15px; }
 .experience-item .project-description { min-height: auto; }
 .experience-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
@@ -250,5 +250,4 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .experience-points { margin: 17px 0 0; }
 .project-links { display: flex; gap: 18px; margin-top: auto; border-top: 1px solid var(--border); }
 .project-links .project-link { border-top: 0; flex: 0 0 auto; width: auto; margin-top: 0; justify-content: flex-start; gap: 6px; text-decoration: none; }
-.project-card { display: flex; flex-direction: column; }
 .project-card > :nth-last-child(2) { margin-bottom: 19px; }

@@ -149,8 +149,8 @@ function App() {
                   <span className="project-number">{pad(index + 1)} / {pad(projects.length)}</span>
                   <span className="project-status">{project.status}</span>
                 </div>
-                <div className={`project-art ${project.image ? 'project-art-image' : ''}`}>
-                  {project.image && <img className="project-screenshot" src={project.image} alt={`${project.name} ${work.screenshotAltSuffix}`} />}
+                <div className="project-art project-art-image">
+                  <img className="project-screenshot" src={project.image} alt={`${project.name} ${work.screenshotAltSuffix}`} />
                   <div className="art-grid" />
                 </div>
                 <div className="project-category">{project.category}</div>

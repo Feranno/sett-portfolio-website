@@ -14,7 +14,7 @@ export type Project = {
   category: string
   description: string
   stack: string[]
-  image?: string
+  image: string
   accent: string
   status: string
   details: string[]
