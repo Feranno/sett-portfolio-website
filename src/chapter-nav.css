@@ -41,7 +41,7 @@
   .nav-pill .nav-glass { inset: var(--pill-in) -10px; }
 }
 
-/* The phone menu runs up to 1000px (styles.css), so its look follows: no tab capsule, a square-cornered
+/* The phone menu runs up to 1000px (styles.css), so its look follows: no tab capsule, a 7px-cornered
    Get in touch, and the dropdown opens 2px below the floating pill's lower edge. */
 @media (max-width: 1000px) {
   .nav-indicator { display: none; }
