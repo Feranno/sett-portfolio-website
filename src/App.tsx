@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
   Menu, X, Code2, Layers3, Sparkles, Database, Bot,
   CheckCircle2
 } from 'lucide-react'
 import { usePortfolioMotion } from './usePortfolioMotion'
+import { initChapterNav } from './chapterNav'
 
 type Project = {
   number: string
@@ -107,6 +108,7 @@ function App() {
   const [copied, setCopied] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
   usePortfolioMotion(shellRef)
+  useEffect(() => initChapterNav(shellRef.current!), [])
 
   const closeMenu = () => setMenuOpen(false)
   const email = 'settpainghtin03@gmail.com'
@@ -122,10 +124,12 @@ function App() {
   }
 
   return (
-    <div className="site-shell" ref={shellRef}>
+    <div className="site-shell nav-pill" ref={shellRef}>
+      <span className="nav-sentinel" aria-hidden="true" />
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="topbar">
+        <span className="nav-glass" aria-hidden="true" />
         <a className="brand" href="#home" aria-label="Sett Paing Htin home" onClick={closeMenu}>
           <span className="brand-mark">S<span>.</span></span>
           <span className="brand-name">SETT PAING HTIN</span>
@@ -134,6 +138,7 @@ function App() {
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
         <nav className={menuOpen ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
+          <span className="nav-indicator" aria-hidden="true" />
           <a href="#work" onClick={closeMenu}>Work <span>01</span></a>
           <a href="#about" onClick={closeMenu}>About <span>02</span></a>
           <a href="#skills" onClick={closeMenu}>Skills <span>03</span></a>
