@@ -59,7 +59,7 @@ h1 { margin: 29px 0 22px; font-size: clamp(48px, 6vw, 75px); letter-spacing: -4.
 .meta-item { display: flex; flex-direction: column; gap: 7px; font-size: 11px; color: #d4d8df; }
 .meta-label { font-size: 8px; color: #707885; }
 .meta-divider { height: 28px; width: 1px; background: var(--border); }
-.hero-visual { min-height: 370px; position: relative; display: grid; place-items: center; }
+.hero-visual { min-height: 420px; position: relative; display: grid; place-items: center; }
 .visual-grid, .art-grid { position: absolute; inset: 0; opacity: .32; background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(ellipse, #000 15%, transparent 73%); }
 .orbit { position: absolute; border: 1px solid rgba(173,199,164,.13); border-radius: 50%; transform: rotate(-25deg); }
 .orbit-outer { width: 390px; height: 220px; }
@@ -197,8 +197,20 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .modal-details li { font-size: 14px; }
 .button { font-size: 12px; }
 
-.profile-photo-frame { position: absolute; right: 0; top: 0; width: 250px; height: 305px; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 12px; transform: rotate(3deg); z-index: 10; box-shadow: 0 25px 70px rgba(0,0,0,.38); isolation: isolate; }
-.profile-photo { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 35%; filter: saturate(.82) brightness(.84); }
+/* CSS-drawn phone; the screen shows the profile photo, then the AI Reliability Lab screenshot. */
+.phone { --tilt-x: 0deg; --tilt-y: 0deg; position: absolute; right: 8px; top: 0; width: 200px; z-index: 10; perspective: 900px; }
+.phone-body { position: relative; aspect-ratio: 9 / 19; padding: 8px; border-radius: 38px; background: linear-gradient(145deg, #3a3f47, #15181d 45%, #2a2e35); border: 1px solid rgba(255,255,255,.2); box-shadow: 0 25px 70px rgba(0,0,0,.45), inset 0 0 0 2px #0b0d10; transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); transition: transform .25s ease-out; }
+.phone-screen { position: relative; width: 100%; height: 100%; border-radius: 31px; overflow: hidden; background: #05070a; isolation: isolate; }
+.phone-shot { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.phone-shot-photo { object-position: center 35%; filter: saturate(.82) brightness(.84); }
+.phone-shot-project { object-position: top center; opacity: 0; }
+.phone-island { position: absolute; top: 9px; left: 50%; width: 30%; height: 20px; translate: -50% 0; border-radius: 99px; background: #000; z-index: 2; }
+.phone-home-bar { position: absolute; bottom: 7px; left: 50%; width: 34%; height: 4px; translate: -50% 0; border-radius: 99px; background: rgba(255,255,255,.75); z-index: 2; }
+.phone-button { position: absolute; width: 3px; border-radius: 2px; background: #2b3037; }
+.phone-button-action { left: -3px; top: 17%; height: 5%; }
+.phone-button-up { left: -3px; top: 25%; height: 9%; }
+.phone-button-down { left: -3px; top: 36%; height: 9%; }
+.phone-button-power { right: -3px; top: 29%; height: 14%; }
 .photo-caption { position: absolute; bottom: 0; left: 0; right: 0; display: flex; align-items: center; gap: 5px; padding: 11px 9px; background: linear-gradient(transparent, rgba(5,7,9,.92)); color: #f2f4f7; font: 8px var(--mono); letter-spacing: .5px; white-space: nowrap; }
 .photo-caption i { width: 4px; height: 4px; border-radius: 50%; background: var(--green); }
 .hero-visual .code-window { transform: rotate(-2deg) translate(-18px, 36px); }
@@ -213,7 +225,11 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
 .ucsc-slug { font-weight: 800; font-size: 19px; letter-spacing: -1.3px; }
 .ucsc-wordmark { font-size: 9px; font-weight: 800; letter-spacing: 1.1px; line-height: 1.2; max-width: 66px; }
 @media (max-width: 900px) {
-  .profile-photo-frame { right: 18px; width: 150px; height: 195px; }
+  .phone { right: 18px; width: 110px; }
+  .phone-body { padding: 5px; border-radius: 24px; }
+  .phone-screen { border-radius: 19px; }
+  .phone-island { top: 6px; height: 12px; }
+  .phone-home-bar { bottom: 5px; height: 3px; }
   .hero-visual .code-window { transform: rotate(-2deg) translate(-22px, 35px); }
 }
 @media (max-width: 620px) {
@@ -224,7 +240,7 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
   .project-description { font-size: 13px; min-height: auto; }
   .about-body { font-size: 13px; }
   .skill-tags span { font-size: 11px; }
-  .profile-photo-frame { top: -2px; right: 8px; width: 112px; height: 150px; opacity: .94; }
+  .phone { top: -2px; right: 8px; width: 92px; }
   .hero-visual .code-window { transform: rotate(-2deg) translateY(30px); }
   .hero-visual .chip-top { left: -1px; }
   .hero-visual .chip-bottom { right: -1px; }
@@ -234,7 +250,9 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
    after it initialises, so reduced motion or a missing API leaves the static layout. */
 [data-motion] .hero-track[data-hold]::after { content: ''; display: block; height: 33.3333vh; height: 33.3333svh; }
 [data-motion] .hero-track[data-hold] .hero-stage { position: sticky; top: 0; }
-[data-motion] .hero-track[data-parallax] .profile-photo-frame { translate: 0 calc(var(--hero-p, 0) * -24px); will-change: translate; }
+[data-motion] .hero-track[data-parallax] .phone { translate: 0 calc(var(--hero-p, 0) * -24px); rotate: calc(var(--hero-p, 0) * 3deg); will-change: translate, rotate; }
+[data-motion] .hero-track[data-parallax] .phone-shot-photo { opacity: clamp(0, (0.5 - var(--hero-p, 0)) * 24, 1); }
+[data-motion] .hero-track[data-parallax] .phone-shot-project { opacity: clamp(0, (var(--hero-p, 0) - 0.5) * 24, 1); }
 [data-motion] .hero-track[data-parallax] .code-window { translate: 0 calc(var(--hero-p, 0) * 8px); will-change: translate; }
 @keyframes art-rise { from { opacity: 0; translate: 0 12px; } }
 @keyframes accent-rise { from { opacity: 0; translate: 0 8px; } }
