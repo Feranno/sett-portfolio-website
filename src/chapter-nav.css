@@ -39,8 +39,14 @@
 @media (max-width: 620px) {
   .site-shell { --nav-h: 70px; --bar-h: 56px; --pill-in: 11px; }
   .nav-pill .nav-glass { inset: var(--pill-in) -10px; }
+}
+
+/* The phone menu runs up to 1000px (styles.css), so its look follows: no tab capsule, a square-cornered
+   Get in touch, and the dropdown opens 2px below the floating pill's lower edge. */
+@media (max-width: 1000px) {
   .nav-indicator { display: none; }
   .nav-pill .is-revealed .nav-contact, .nav-bar .is-stuck .nav-contact { border-radius: 7px; }
+  .nav { top: calc(var(--nav-h) - var(--pill-in) + 2px); }
 }
 
 /* Chapter cross-fade: each block rises in over its first 220px on screen and dissolves
