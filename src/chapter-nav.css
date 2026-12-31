@@ -4,7 +4,8 @@
 .site-shell { overflow: clip; --nav-h: 82px; --bar-h: 62px; --pill-in: 12px; --pill-top: 10px; }
 
 .topbar { position: sticky; z-index: 30; }
-@media (min-width: 621px) { .nav { position: relative; isolation: isolate; } }
+/* The link row shows above 1000px (styles.css), so the tab capsule only exists there. */
+@media (min-width: 1001px) { .nav { position: relative; isolation: isolate; } }
 .nav-sentinel { position: absolute; left: 0; width: 1px; height: 1px; top: calc(var(--nav-h) - var(--bar-h)); pointer-events: none; visibility: hidden; }
 .nav-glass { position: absolute; z-index: -1; pointer-events: none; opacity: 0; background: rgba(14, 17, 21, .72); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 
@@ -38,8 +39,14 @@
 @media (max-width: 620px) {
   .site-shell { --nav-h: 70px; --bar-h: 56px; --pill-in: 11px; }
   .nav-pill .nav-glass { inset: var(--pill-in) -10px; }
+}
+
+/* The phone menu runs up to 1000px (styles.css), so its look follows: no tab capsule, a 7px-cornered
+   Get in touch, and the dropdown opens 2px below the floating pill's lower edge. */
+@media (max-width: 1000px) {
   .nav-indicator { display: none; }
   .nav-pill .is-revealed .nav-contact, .nav-bar .is-stuck .nav-contact { border-radius: 7px; }
+  .nav { top: calc(var(--nav-h) - var(--pill-in) + 2px); }
 }
 
 /* Chapter cross-fade: each block rises in over its first 220px on screen and dissolves
@@ -49,7 +56,7 @@
    sets the animation shorthand on that card, so this draft leaves the card itself alone. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view(0px)) {
-    .hero-copy, .hero-visual, .section-heading > div, .section-heading > p, .project-card, .project-note,
+    .hero-copy, .hero-visual, .section-heading > div, .section-heading > p, .project-card, .experience-item,
     .about-grid, .skills-intro, .skill-row, .contact-card {
       animation: chapter-in linear both, chapter-out linear forwards;
       animation-timeline: view(0px), view(0px);
