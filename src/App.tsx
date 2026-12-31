@@ -122,19 +122,22 @@ function Portfolio({ go }: { go: (p: string) => (e: React.MouseEvent) => void })
 function Home({ go }: { go: (p: string) => (e: React.MouseEvent) => void }) {
   return (
     <div className="page home">
-      <div className="card">
-        <div className="intro">
-          <p>{hero.intro}</p>
-          <p>{about.body[0]}</p>
-          <p className="muted">{hero.basedIn} · {hero.education}</p>
-          <p className="muted">{skills.flatMap((s) => s.items).join(' · ')}</p>
+      <div className="card home-card">
+        <div className="home-text">
+          <div className="intro">
+            <p>{hero.intro}</p>
+            <p>{about.body[0]}</p>
+            <p className="muted">{hero.basedIn} · {hero.education}</p>
+            <p className="muted">{skills.flatMap((s) => s.items).join(' · ')}</p>
+          </div>
+          <ul className="row">
+            <Btn href={site.githubUrl} tip="GitHub" tone="github"><Github /></Btn>
+            <Btn href={site.linkedinUrl} tip="LinkedIn" tone="linkedin"><Linkedin /></Btn>
+            <Btn href={`mailto:${site.email}`} tip="Email" tone="mail"><Mail /></Btn>
+            <Btn href="/portfolio" tip="Portfolio" onClick={go('/portfolio')}><List /></Btn>
+          </ul>
         </div>
-        <ul className="row">
-          <Btn href={site.githubUrl} tip="GitHub" tone="github"><Github /></Btn>
-          <Btn href={site.linkedinUrl} tip="LinkedIn" tone="linkedin"><Linkedin /></Btn>
-          <Btn href={`mailto:${site.email}`} tip="Email" tone="mail"><Mail /></Btn>
-          <Btn href="/portfolio" tip="Portfolio" onClick={go('/portfolio')}><List /></Btn>
-        </ul>
+        <img className="home-photo" src="/sett-profile.JPG" alt={hero.photoAlt} draggable={false} />
       </div>
     </div>
   )
