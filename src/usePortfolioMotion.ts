@@ -46,7 +46,7 @@ function enable(root: HTMLElement, wide: MediaQueryList): () => void {
     // Sticky needs a non-scrolling clip on the shell; older engines keep the free-flow motion.
     const canStick = typeof CSS !== 'undefined' && CSS.supports('overflow', 'clip')
     parallax = wide.matches
-    const hold = parallax && canStick && stage.offsetHeight <= window.innerHeight
+    const hold = parallax && canStick && stage.offsetHeight <= document.documentElement.clientHeight
     track.toggleAttribute('data-parallax', parallax)
     track.toggleAttribute('data-hold', hold)
     trackTop = track.getBoundingClientRect().top + window.scrollY
@@ -66,18 +66,15 @@ function enable(root: HTMLElement, wide: MediaQueryList): () => void {
   if (track && stage) {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', scheduleMeasure)
-    window.addEventListener('load', scheduleMeasure)
     cleanups.push(() => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', scheduleMeasure)
-      window.removeEventListener('load', scheduleMeasure)
     })
     if ('ResizeObserver' in window) {
       const resizeObserver = new ResizeObserver(scheduleMeasure)
       resizeObserver.observe(stage)
       cleanups.push(() => resizeObserver.disconnect())
     }
-    document.fonts?.ready.then(scheduleMeasure)
     measure()
   }
 
@@ -97,7 +94,6 @@ function enable(root: HTMLElement, wide: MediaQueryList): () => void {
       if (!entry.isIntersecting) continue
       const el = entry.target as HTMLElement
       observer.unobserve(el)
-      if (el.contains(document.activeElement)) continue
       el.style.setProperty('--motion-delay', `${delayFor(el)}ms`)
       el.classList.add('motion-in')
     }
@@ -106,7 +102,12 @@ function enable(root: HTMLElement, wide: MediaQueryList): () => void {
 
   // A visitor who jumps straight to a section meets it already at rest.
   const settleHashTarget = () => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
+    let id = window.location.hash.slice(1)
+    try {
+      id = decodeURIComponent(id)
+    } catch {
+      return // a malformed fragment such as #% names no section
+    }
     const section = id ? document.getElementById(id) : null
     if (section) items.filter((el) => section.contains(el)).forEach((el) => observer.unobserve(el))
   }
