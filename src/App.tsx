@@ -1,9 +1,10 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowDownRight, ArrowRight, ArrowUpRight, Github, Linkedin, Mail,
   Menu, X, Code2, Layers3, Sparkles, Database, Bot,
   CheckCircle2
 } from 'lucide-react'
+import { usePortfolioMotion } from './usePortfolioMotion'
 
 type Project = {
   number: string
@@ -104,6 +105,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeProject, setActiveProject] = useState<Project | null>(null)
   const [copied, setCopied] = useState(false)
+  const shellRef = useRef<HTMLDivElement>(null)
+  usePortfolioMotion(shellRef)
 
   const closeMenu = () => setMenuOpen(false)
   const email = 'settpainghtin03@gmail.com'
@@ -119,7 +122,7 @@ function App() {
   }
 
   return (
-    <div className="site-shell">
+    <div className="site-shell" ref={shellRef}>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
       <header className="topbar">
@@ -139,7 +142,9 @@ function App() {
       </header>
 
       <main>
-        <section className="hero section-wrap" id="home">
+        <section className="hero-track" id="home">
+          <div className="hero-stage">
+          <div className="hero section-wrap">
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES</div>
             <h1>Building software<br />with <span className="gradient-text">purpose.</span></h1>
@@ -188,6 +193,8 @@ function App() {
             
           </div>
           <a href="#work" className="scroll-cue"><span /> SCROLL TO EXPLORE</a>
+          </div>
+          </div>
         </section>
 
         <section className="work-section section-wrap" id="work">
