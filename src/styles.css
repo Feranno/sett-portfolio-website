@@ -236,13 +236,6 @@ h2 { margin: 0; font-size: clamp(27px, 3.5vw, 39px); letter-spacing: -1.8px; lin
   .nda-overlay b { font-size: 16px; }
 }
 
-/* Scroll-driven motion. Every rule is gated by [data-motion], which the hook sets only
-   after it initialises, so reduced motion or a missing API leaves the static layout. */
-[data-motion] .hero-track[data-hold]::after { content: ''; display: block; height: 33.3333vh; height: 33.3333svh; }
-[data-motion] .hero-track[data-hold] .hero-stage { position: sticky; top: 0; }
-[data-motion] .hero-track[data-parallax] .profile-photo-frame { translate: 0 calc(var(--hero-p, 0) * -24px); will-change: translate; }
-[data-motion] .hero-track[data-parallax] .code-window { translate: 0 calc(var(--hero-p, 0) * 8px); will-change: translate; }
-@keyframes art-rise { from { opacity: 0; translate: 0 12px; } }
-@keyframes accent-rise { from { opacity: 0; translate: 0 8px; } }
-[data-motion] .project-art.motion-in > :is(.project-screenshot, .art-grid, .art-icon) { animation: art-rise 320ms ease-out var(--motion-delay, 0ms) backwards; }
-[data-motion] .education-card.motion-in, [data-motion] .skills-icon.motion-in { animation: accent-rise 240ms ease-out backwards; }
+/* Depth motion. useDepthMotion adds .dp-on only while it runs, so reduced motion keeps the static layout. */
+.dp-on .hero-stage { position: sticky; top: 0; }
+.dp-on #work { position: relative; z-index: 2; }

@@ -4,7 +4,7 @@ import {
   Menu, X, Code2, Layers3, Sparkles, Database, Bot,
   CheckCircle2
 } from 'lucide-react'
-import { usePortfolioMotion } from './usePortfolioMotion'
+import { useDepthMotion } from './useDepthMotion'
 
 type Project = {
   number: string
@@ -106,7 +106,7 @@ function App() {
   const [activeProject, setActiveProject] = useState<Project | null>(null)
   const [copied, setCopied] = useState(false)
   const shellRef = useRef<HTMLDivElement>(null)
-  usePortfolioMotion(shellRef)
+  useDepthMotion(shellRef)
 
   const closeMenu = () => setMenuOpen(false)
   const email = 'settpainghtin03@gmail.com'
