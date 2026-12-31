@@ -12,7 +12,8 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value))
 function enable(root: HTMLElement, wide: MediaQueryList): () => void {
   const track = root.querySelector<HTMLElement>('.hero-track')
   const stage = root.querySelector<HTMLElement>('.hero-stage')
-  const items = Array.from(root.querySelectorAll<HTMLElement>(ENTRANCE_TARGETS))
+  // The highlights gallery owns the motion of its own cards.
+  const items = Array.from(root.querySelectorAll<HTMLElement>(ENTRANCE_TARGETS)).filter((el) => !el.closest('.highlights'))
   const cleanups: Array<() => void> = []
 
   let trackTop = 0
