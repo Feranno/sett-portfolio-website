@@ -45,7 +45,7 @@ export const profile = {
    so it sits apart from the last paragraph's words and the page joins them. */
 export const intro = {
   paragraphs: [
-    "Hey! I'm Danny.",
+    "Hi! I'm Sett Paing Htin.",
     "I recently graduated from UC Santa Cruz as part of its class of 2026. I'm an avid programmer and car enthusiast.",
     "Right now, I'm working on Robotics Manufacturing in Burlingame, CA. If you're in the area and want to grab a coffee together, feel free to reach out! You can contact me at",
   ],

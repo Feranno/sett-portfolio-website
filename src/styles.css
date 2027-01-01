@@ -4,7 +4,7 @@
    its secondary gray and --faint for its row arrows. The light theme keeps each color's contrast
    ratio against the page (14.3, 14.7, 6.9, 5.4 and 4.1 to 1) on #fafafa. */
 :root{color-scheme:dark;--display:Poppins,Inter,system-ui,-apple-system,Arial,sans-serif;
---bg:#161616;--surface:#1f1f1f;--border:rgba(255,255,255,.1);
+--bg:#000000;--surface:#1f1f1f;--border:rgba(255,255,255,.1);
 --fg:#f2f2f2;--heading:#e5e5e5;--title:rgba(255,255,255,.9);--text:#9da0a3;--muted:#898c8f;--faint:#75787b;--accent:#f2f2f2;--on-accent:#161616;
 --frame:#1f1f1f;--frame-border:#2a2a2a;--frame-empty:#282828;--logo-ring:rgba(255,255,255,.2)}
 :root[data-theme=light]{color-scheme:light;
