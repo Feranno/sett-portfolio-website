@@ -1,12 +1,31 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github, Linkedin, Mail, Moon, SquareArrowOutUpRight, Sun } from 'lucide-react'
+import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react'
 import { footer, headings, now, photos, previously, profile, projects, type Project, type Role } from './content'
+
+function CornerArrow({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3.5 2.5v5a2.5 2.5 0 0 0 2.5 2.5h7" />
+      <path d="M10 7l3 3-3 3" />
+    </svg>
+  )
+}
+
+function OutArrow({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4.5 11.5l7-7" />
+      <path d="M5.5 4.5h6v6" />
+    </svg>
+  )
+}
 
 function IconLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   const external = href.startsWith('http')
   return (
-    <a className="icon-link" href={href} aria-label={label} title={label} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
-      {children}
+    <a className="social" href={href} aria-label={label} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+      <span className="icon-face">{children}</span>
+      <span className="tip" aria-hidden="true">{label}</span>
     </a>
   )
 }
@@ -16,7 +35,7 @@ function Header() {
     <header className="header">
       <div className="header-text">
         {profile.name && <h1 className="name">{profile.name}</h1>}
-        {profile.title && <p className="lead">{profile.title}</p>}
+        {profile.title && <p className="role-title">{profile.title}</p>}
         {profile.status && <p className="muted">{profile.status}</p>}
         <div className="links">
           {profile.githubUrl && <IconLink href={profile.githubUrl} label="GitHub"><Github /></IconLink>}
@@ -32,13 +51,16 @@ function Header() {
 function RoleRow({ r }: { r: Role }) {
   return (
     <li className="role-row">
-      <div className="logo-box">{r.logo && <img src={r.logo} alt="" />}</div>
-      <div className="role-text">
-        <span className="role-place">{r.place}</span>
-        {r.role && <span className="muted">{r.role}</span>}
-        {r.nda && <span className="muted">{headings.signedNda}</span>}
-      </div>
-      {r.date && <span className="muted role-date">{r.date}</span>}
+      <CornerArrow className="row-arrow" />
+      <p className="role-line">
+        {r.role && <>{r.role} </>}
+        <span className="role-place">
+          {r.logo && <img src={r.logo} alt="" />}
+          {r.place}
+        </span>
+        {r.field && <> <span className="role-field">- {r.field}</span></>}
+      </p>
+      {r.date && <span className="role-date">{r.date}</span>}
     </li>
   )
 }
@@ -53,45 +75,137 @@ function RoleList({ id, heading, rows }: { id: string; heading: string; rows: Ro
   )
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, active, onHover }: { p: Project; active: boolean; onHover: (on: boolean) => void }) {
   const video = useRef<HTMLVideoElement>(null)
-  const meta = [p.role || p.category, p.ongoing ? headings.ongoing : p.year].filter(Boolean).join(' · ')
-  return (
-    <li
-      className="card"
-      onMouseEnter={() => video.current?.play().catch(() => {})}
-      onMouseLeave={() => video.current?.pause()}
-    >
-      <div className="media">
-        {p.image && <img src={p.image} alt={p.title} draggable={false} loading="lazy" />}
-        {p.video && <video ref={video} src={p.video} muted loop playsInline preload="none" />}
-      </div>
-      <div className="card-head">
-        <div className="logo-box small">{p.logo && <img src={p.logo} alt="" />}</div>
-        <div>
-          <h3>{p.title}</h3>
-          {meta && <p className="muted">{meta}</p>}
-        </div>
-      </div>
-      {p.line && <p>{p.line}</p>}
-      {p.details.length > 0 && <ul className="points">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>}
-      {p.stack.length > 0 && <p className="muted">{p.stack.join(' · ')}</p>}
-      {(p.liveUrl || p.codeUrl) && (
-        <div className="links">
-          {p.liveUrl && <IconLink href={p.liveUrl} label={headings.play}><SquareArrowOutUpRight /></IconLink>}
-          {p.codeUrl && <IconLink href={p.codeUrl} label={headings.code}><Github /></IconLink>}
-        </div>
+  const [hasClip, setHasClip] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const [poster, setPoster] = useState(`/montages/${p.slug}.jpg`)
+  const href = p.liveUrl || p.codeUrl
+  const subtitle = p.role || p.category
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    if (active) v.play().catch(() => {})
+    else {
+      v.pause()
+      v.currentTime = 0
+    }
+  }, [active, hasClip])
+  // Touch pointers fire enter without a matching leave, so only a mouse hover picks the playing card.
+  const hover = (on: boolean) => (e: React.PointerEvent) => { if (e.pointerType === 'mouse') onHover(on) }
+  const media = (
+    <>
+      {hasClip && (
+        <video
+          ref={video}
+          src={`/montages/${p.slug}.mp4`}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onError={() => setHasClip(false)}
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        />
       )}
+      {/* The clip's own poster when it exists, otherwise the card's screenshot; it fades out once the clip plays. */}
+      {poster && (
+        <img
+          className={playing ? 'poster hidden' : 'poster'}
+          src={poster}
+          alt={p.title}
+          draggable={false}
+          loading="lazy"
+          onError={() => setPoster(poster === p.image ? '' : p.image)}
+        />
+      )}
+    </>
+  )
+  return (
+    <li className="card" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+      {href ? (
+        <a className="media" href={href} target="_blank" rel="noreferrer" aria-label={p.title}>{media}</a>
+      ) : (
+        <div className="media">{media}</div>
+      )}
+      <div className="card-text">
+        <div className="card-head">
+          <span className={p.logo ? 'mark' : 'mark bare'} aria-hidden="true">
+            {p.logo ? <img className="mark-rest" src={p.logo} alt="" /> : <OutArrow className="mark-rest" />}
+            <OutArrow className="mark-hover" />
+          </span>
+          <div className="card-name">
+            <h3>{p.title}</h3>
+            {subtitle && <span className="card-role">- {subtitle}</span>}
+          </div>
+          {(p.ongoing || p.year) && <span className="card-year">{p.ongoing ? headings.ongoing : p.year}</span>}
+          {p.liveUrl && p.codeUrl && (
+            <a className="card-code" href={p.codeUrl} target="_blank" rel="noreferrer" aria-label={`${headings.code}: ${p.title}`}><Github /></a>
+          )}
+        </div>
+        {p.line && <p className="card-line">{p.line}</p>}
+      </div>
     </li>
   )
 }
 
-/* Three empty boxes hold the strip's place until Sett supplies photos. */
-function PhotoStrip() {
-  const slots = photos.length > 0 ? photos : [null, null, null]
+/* One clip plays at a time: the hovered card's, or else the on-screen card nearest its focus line.
+   Under reduced motion only hover plays a clip. */
+function ProjectGrid() {
+  const list = useRef<HTMLUListElement>(null)
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [focused, setFocused] = useState<number | null>(null)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let frame = 0
+    const pick = () => {
+      frame = 0
+      const cards = Array.from(list.current?.children ?? []) as HTMLElement[]
+      const vh = window.innerHeight
+      let best: number | null = null
+      let bestGap = Infinity
+      cards.forEach((card, i) => {
+        const r = card.getBoundingClientRect()
+        if (r.bottom <= 0 || r.top >= vh) return
+        const row = cards.filter((c) => c.offsetTop === card.offsetTop)
+        // In a two-card row the left card's line sits lower than the right card's, so scrolling down plays the left clip and then the right one.
+        const line = row.length < 2 ? 0.5 : row[0] === card ? 0.6 : 0.4
+        const gap = Math.abs((r.top + r.bottom) / 2 - vh * line)
+        if (gap < bestGap) {
+          bestGap = gap
+          best = i
+        }
+      })
+      setFocused(best)
+    }
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(pick) }
+    pick()
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+    }
+  }, [])
+  const current = hovered ?? focused
   return (
-    <section className="strip" aria-hidden={photos.length === 0}>
-      {slots.map((ph, i) => <div className="strip-item" key={ph?.src ?? i}>{ph && <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} />}</div>)}
+    <ul className="cards" ref={list}>
+      {projects.map((p, i) => <ProjectCard key={p.slug} p={p} active={current === i} onHover={(on) => setHovered(on ? i : null)} />)}
+    </ul>
+  )
+}
+
+/* Five empty frames hold the stack's place until Sett supplies photos. */
+function PhotoStack() {
+  const slots = photos.length > 0 ? photos : [null, null, null, null, null]
+  return (
+    <section className="photos" aria-hidden={photos.length === 0}>
+      {slots.map((ph, i) => (
+        <div className="photo" key={ph?.src ?? i} tabIndex={ph ? 0 : undefined}>
+          {ph ? <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} /> : <div className="photo-empty" />}
+        </div>
+      ))}
     </section>
   )
 }
@@ -128,9 +242,9 @@ export default function App() {
         <RoleList id="previously" heading={headings.previously} rows={previously} />
         <section aria-labelledby="projects">
           <h2 id="projects">{headings.projects}</h2>
-          <ul className="cards">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</ul>
+          <ProjectGrid />
         </section>
-        <PhotoStrip />
+        <PhotoStack />
         <footer className="footer muted">{footer.line}{footer.year}</footer>
       </main>
     </>
