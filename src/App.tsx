@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github, Linkedin, Moon, Sun } from 'lucide-react'
+import { Github, Linkedin } from 'lucide-react'
 import { footer, headings, intro, now, photos, previously, profile, projects, type Project, type Role } from './content'
 
 function CornerArrow({ className }: { className?: string }) {
@@ -16,6 +16,18 @@ function OutArrow({ className }: { className?: string }) {
     <svg className={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4.5 11.5l7-7" />
       <path d="M5.5 4.5h6v6" />
+    </svg>
+  )
+}
+
+/* The theme icon stays the same in both themes and takes the text color, so it inverts with the
+   page. The half-disc's radius (10) is the ring's radius plus half its stroke, so the filled side
+   ends flush with the ring's outer edge. */
+function HalfCircle() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor" />
     </svg>
   )
 }
@@ -242,7 +254,7 @@ function ThemeToggle() {
   }
   return (
     <button type="button" className="theme-toggle" aria-label="Light mode" aria-pressed={light} onClick={toggle}>
-      {light ? <Moon /> : <Sun />}
+      <HalfCircle />
     </button>
   )
 }

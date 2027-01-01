@@ -31,7 +31,7 @@ export type Project = {
 }
 
 export const profile = {
-  name: 'SETT PAING HTIN',
+  name: 'Sett Paing Htin',
   title: 'Software Engineer',
   photo: '/sett-profile.JPG',
   photoAlt: 'Sett Paing Htin at the coast',
@@ -46,7 +46,7 @@ export const profile = {
 export const intro = {
   paragraphs: [
     "Hey! I'm Danny.",
-    "I recently graduated from UCSC as part of its class of 2026. I'm an avid programmer and car enthusiast.",
+    "I recently graduated from UC Santa Cruz as part of its class of 2026. I'm an avid programmer and car enthusiast.",
     "Right now, I'm working on Robotics Manufacturing in Burlingame, CA. If you're in the area and want to grab a coffee together, feel free to reach out! You can contact me at",
   ],
   contact: '"settpainghtin03" ^ "@gmail.com"',

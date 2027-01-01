@@ -26,12 +26,15 @@ h3{font-size:1rem;font-weight:500;color:var(--fg)}
 .header{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
 .header-text{display:flex;flex-direction:column;gap:.5rem}
 .name{font-size:1.5rem;font-weight:700;color:var(--fg)}
-.role-title{margin-top:-.4rem;color:var(--text)}
+/* The role line sits tight under the name in the display font, as on the reference, and in the
+   label color rather than the body gray. The intro starts 28px below it, against 12px between
+   its own paragraphs, so the role reads as part of the name and not as the intro's first line. */
+.role-title{margin-top:-.4rem;font-family:var(--display);color:var(--heading)}
 /* Photo size was asked to equal a reference site's portrait photo, measured at 280 x 373.53px on a
    390px screen and 23.2vw wide from 768px up (296.95 x 396.16px at 1280px). */
 .avatar{flex:none;width:280px;aspect-ratio:280/373.53;border-radius:.9rem;overflow:hidden;background:var(--surface)}
 
-.intro{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem;font-size:1rem;line-height:1.5rem;color:var(--text)}
+.intro{display:flex;flex-direction:column;gap:.75rem;margin-top:1.25rem;font-size:1rem;line-height:1.5rem;color:var(--text)}
 /* Sized like a reference site's inline code (monospace at 90%, 2px 4px padding, 4px corners) in this
    site's own colors; nowrap keeps the expression on one line. */
 .contact{font-family:"Fira Code","Fira Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:90%;padding:2px 4px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--fg);white-space:nowrap}
@@ -47,7 +50,7 @@ h3{font-size:1rem;font-weight:500;color:var(--fg)}
 .social:hover .icon-face,.social:focus-visible .icon-face{rotate:0deg}
 .tip{position:absolute;left:50%;bottom:100%;translate:-50% 0;margin-bottom:.5rem;padding:.25rem .5rem;border-radius:.25rem;background:var(--fg);color:var(--bg);font-size:.75rem;line-height:1rem;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s cubic-bezier(.4,0,.2,1);z-index:5}
 .social:hover .tip,.social:focus-visible .tip{opacity:1}
-.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:10;font:inherit;padding:0;cursor:pointer;transition:background-color .5s ease,color .5s ease}
+.theme-toggle{position:fixed;top:1rem;right:1rem;z-index:10;font:inherit;padding:0;border:0;cursor:pointer;transition:background-color .5s ease,color .5s ease}
 .theme-toggle:hover{background:var(--fg);color:var(--bg)}
 
 /* Section spacing measured on the reference: 8px from a label to its first row, 16px from the last
