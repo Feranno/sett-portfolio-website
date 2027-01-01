@@ -47,10 +47,8 @@ h3{font-size:1rem;font-weight:500;color:var(--fg)}
 .row-arrow{flex:none;width:1rem;height:1rem;margin-right:.5rem;color:var(--faint)}
 .role-line{flex:1;min-width:0}
 .role-place{white-space:nowrap;color:var(--fg)}
-.role-field{white-space:nowrap}
 /* The outline keeps dark logo tiles visible on the dark page. */
 .role-place img{display:inline-block;width:.875rem;height:.875rem;margin-right:.3rem;vertical-align:-.1em;border-radius:2px;box-shadow:0 0 0 1px var(--logo-ring)}
-.role-date{flex:none;margin-left:1rem;font-size:.875rem}
 
 .cards{display:grid;grid-template-columns:1fr;gap:.75rem}
 .card{display:flex;flex-direction:column}
@@ -109,9 +107,5 @@ transition:rotate .47s linear(0,.054,.185,.36,.538,.705,.847,.961,1.04,1.089,1.1
 @media (max-width:47.99rem){
   .header{flex-direction:column-reverse}
   .role-row{font-size:.875rem;line-height:1.25rem}
-}
-@media (max-width:30rem){
-  .role-row{flex-wrap:wrap}
-  .role-date{flex-basis:100%;margin-left:1.5rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

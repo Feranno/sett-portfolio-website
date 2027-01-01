@@ -1,17 +1,15 @@
-/* Single source for the page. Existing text is kept as written. An empty string or empty list is a slot
-   that Sett fills from his answers; the page renders nothing for an empty text slot. */
+/* Single source for the page. An empty string or empty list is a slot that Sett fills from his
+   answers; the page renders nothing for an empty text slot. */
 
-/* A row reads: role, the place's logo and name, then "- field", the area of the work. */
 export type Role = {
   place: string
   role: string
-  field: string
-  date: string
   logo: string
+  nda: boolean
 }
 
-/* Cards show only `line` under the title row, which keeps each project to at most two lines on a
-   desktop screen. `details` and `stack` stay as Sett wrote them and are not rendered.
+/* Cards show only `line` under the title row; each `line` fits in two lines on a desktop screen.
+   `details` and `stack` stay as Sett wrote them and are not rendered.
    `slug` names the card's clip files: public/montages/<slug>.mp4 and its poster <slug>.jpg. */
 export type Project = {
   slug: string
@@ -45,6 +43,7 @@ export const headings = {
   now: 'Now',
   previously: 'Previously',
   projects: 'Projects',
+  signedNda: 'Signed NDA',
   ongoing: 'Ongoing',
   code: 'Code',
 }
@@ -52,10 +51,9 @@ export const headings = {
 export const now: Role[] = [
   {
     place: 'Meta',
-    role: 'Robotics Manufacturing',
-    field: 'Hardware Integration',
-    date: 'Dec 2026 – Present',
+    role: 'Robotics Manufacturing / Contingent with FS Studio',
     logo: '/logos/meta.png',
+    nda: true,
   },
 ]
 
@@ -63,23 +61,20 @@ export const previously: Role[] = [
   {
     place: 'Formula Slug',
     role: 'Lead Mechanic',
-    field: 'Suspension',
-    date: 'Sep 2024 – Sep 2025',
     logo: '/logos/formula-slug.png',
+    nda: false,
   },
   {
     place: 'FinQuantum Dashboard',
-    role: 'Software Engineer Intern',
-    field: 'UI/UX',
-    date: '',
+    role: 'Full-Stack Development / Internship',
     logo: '/logos/finquantum.png',
+    nda: true,
   },
   {
     place: 'UC Santa Cruz',
-    role: 'Computer Science',
-    field: 'Game Design',
-    date: '2026',
+    role: 'Computer Science: Game Design',
     logo: '/logos/ucsc.png',
+    nda: false,
   },
 ]
 
@@ -93,7 +88,7 @@ export const projects: Project[] = [
     category: '',
     role: 'Lead Mechanic',
     year: '2025',
-    line: "UC Santa Cruz's electric Formula SAE team. Its 2025 car, FS-3, finished in the top 20 overall and top 3 in efficiency at FSAE Michigan.",
+    line: "UC Santa Cruz's electric Formula SAE team. FS-3 finished top 20 overall and top 3 in efficiency at FSAE Michigan 2025.",
     stack: [],
     image: '/formula-slug.jpg',
     logo: '/logos/formula-slug.png',

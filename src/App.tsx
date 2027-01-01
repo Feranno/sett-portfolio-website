@@ -58,9 +58,8 @@ function RoleRow({ r }: { r: Role }) {
           {r.logo && <img src={r.logo} alt="" />}
           {r.place}
         </span>
-        {r.field && <> <span className="role-field">- {r.field}</span></>}
+        {r.nda && <> - {headings.signedNda}</>}
       </p>
-      {r.date && <span className="role-date">{r.date}</span>}
     </li>
   )
 }
