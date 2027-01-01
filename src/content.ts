@@ -1,15 +1,18 @@
-/* Single source for the page. Existing text is kept as written. An empty string or empty list is a slot
-   that Sett fills from his answers; the page renders nothing for an empty text slot. */
+/* Single source for the page. An empty string or empty list is a slot that Sett fills from his
+   answers; the page renders nothing for an empty text slot. */
 
 export type Role = {
   place: string
   role: string
-  date: string
   logo: string
   nda: boolean
 }
 
+/* Cards show only `line` under the title row; each `line` fits in two lines on a desktop screen.
+   `details` and `stack` stay as Sett wrote them and are not rendered.
+   `slug` names the card's clip files: public/montages/<slug>.mp4 and its poster <slug>.jpg. */
 export type Project = {
+  slug: string
   title: string
   category: string
   role: string
@@ -19,7 +22,6 @@ export type Project = {
   stack: string[]
   details: string[]
   image: string
-  video: string
   logo: string
   liveUrl: string
   codeUrl: string
@@ -27,7 +29,7 @@ export type Project = {
 
 export const profile = {
   name: 'SETT PAING HTIN',
-  title: '',
+  title: 'Software Engineer',
   status: 'OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES',
   photo: '/sett-profile.JPG',
   photoAlt: 'Sett Paing Htin at the coast',
@@ -43,44 +45,61 @@ export const headings = {
   projects: 'Projects',
   signedNda: 'Signed NDA',
   ongoing: 'Ongoing',
-  play: 'Play',
   code: 'Code',
 }
 
 export const now: Role[] = [
   {
     place: 'Meta',
-    role: 'ROBOTICS MANUFACTURING / CONTINGENT WITH FS STUDIO',
-    date: 'Dec 2026 – Present',
-    logo: '',
+    role: 'Robotics Manufacturing / Contingent with FS Studio',
+    logo: '/logos/meta.png',
     nda: true,
   },
 ]
 
 export const previously: Role[] = [
   {
+    place: 'Formula Slug',
+    role: 'Lead Mechanic',
+    logo: '/logos/formula-slug.png',
+    nda: false,
+  },
+  {
     place: 'FinQuantum Dashboard',
-    role: 'FULL-STACK DEVELOPMENT / INTERNSHIP',
-    date: '',
-    logo: '',
+    role: 'Full-Stack Development / Internship',
+    logo: '/logos/finquantum.png',
     nda: true,
   },
   {
     place: 'UC Santa Cruz',
     role: 'Computer Science: Game Design',
-    date: '2026',
-    logo: '',
+    logo: '/logos/ucsc.png',
     nda: false,
   },
 ]
 
-const empty = { role: '', line: '', details: [] as string[], video: '', logo: '', liveUrl: '', ongoing: false }
+const empty = { role: '', line: '', details: [] as string[], logo: '', liveUrl: '', ongoing: false }
 
 export const projects: Project[] = [
   {
     ...empty,
+    slug: 'formula-slug',
+    title: 'Formula Slug',
+    category: '',
+    role: 'Lead Mechanic',
+    year: '2025',
+    line: "UC Santa Cruz's electric Formula SAE team. FS-3 finished top 20 overall and top 3 in efficiency at FSAE Michigan 2025.",
+    stack: [],
+    image: '/formula-slug.jpg',
+    logo: '/logos/formula-slug.png',
+    liveUrl: 'https://formulaslug.com/',
+    codeUrl: '',
+  },
+  {
+    ...empty,
+    slug: 'ai-reliability-lab',
     title: 'AI Reliability Lab',
-    category: 'AI ENGINEERING / EVALUATION',
+    category: '',
     year: '',
     ongoing: true,
     line: 'A platform concept for evaluating AI systems with repeatable tests, quality checks, and visibility into latency and cost.',
@@ -95,9 +114,11 @@ export const projects: Project[] = [
   },
   {
     ...empty,
+    slug: 'abyss-dive',
     title: 'Abyss Dive',
     category: '',
     year: '2026',
+    line: 'Pilot a research submarine through the deep sea in Three.js, collecting eight glowing specimens and avoiding jellyfish.',
     stack: ['Three.js'],
     image: '/games/abyss-dive.jpg',
     liveUrl: 'https://settpainghtin.github.io/Assignment-5/',
@@ -105,9 +126,11 @@ export const projects: Project[] = [
   },
   {
     ...empty,
+    slug: 'canyon-wolf-rescue',
     title: 'Canyon Wolf Rescue',
     category: '',
     year: '2026',
+    line: 'A first-person WebGL game in a desert canyon at night. Find the moonlit wolf and carry its moon fang to the stone altar.',
     stack: ['WebGL'],
     image: '/games/canyon-wolf-rescue.jpg',
     liveUrl: 'https://settpainghtin.github.io/Assignment-3/',
@@ -115,19 +138,11 @@ export const projects: Project[] = [
   },
   {
     ...empty,
-    title: 'Midnight Heist',
-    category: '',
-    year: '2025',
-    stack: [],
-    image: '/games/midnight-heist.jpg',
-    liveUrl: 'https://settpainghtin.github.io/Midnight-Heist/',
-    codeUrl: 'https://github.com/SettPaingHtin/Midnight-Heist',
-  },
-  {
-    ...empty,
+    slug: 'cosmic-critter-rescue',
     title: 'Cosmic Critter Rescue',
     category: '',
     year: '2025',
+    line: 'A Phaser 3 arcade shooter where you capture falling gremlins and dodge lasers, with a boss every five levels.',
     stack: ['Phaser 3'],
     image: '/games/cosmic-critter-rescue.jpg',
     liveUrl: 'https://settpainghtin.github.io/Cosmic-Critter-Rescue/',
@@ -135,9 +150,11 @@ export const projects: Project[] = [
   },
   {
     ...empty,
+    slug: 'echoes-of-verdant-sky',
     title: 'Echoes of Verdant Sky',
     category: '',
     year: '2025',
+    line: 'A Phaser 3 platformer with two levels: one where wind pushes you around and one where platforms crumble under your feet.',
     stack: ['Phaser 3'],
     image: '/games/echoes-of-verdant-sky.jpg',
     liveUrl: 'https://settpainghtin.github.io/Echoes-of-Verdant-Sky/',
