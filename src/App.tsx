@@ -115,7 +115,7 @@ function ProjectCard({ p, active, onHover }: { p: Project; active: boolean; onHo
           ref={video}
           src={`/montages/${p.slug}.mp4`}
           muted
-          loop
+          loop={!p.clipOnce}
           playsInline
           preload="metadata"
           onError={() => setHasClip(false)}
