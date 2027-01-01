@@ -99,7 +99,7 @@ export const projects: Project[] = [
     ...empty,
     slug: 'ai-reliability-lab',
     title: 'AI Reliability Lab',
-    category: 'AI ENGINEERING / EVALUATION',
+    category: '',
     year: '',
     ongoing: true,
     line: 'A platform concept for evaluating AI systems with repeatable tests, quality checks, and visibility into latency and cost.',
