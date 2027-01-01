@@ -33,7 +33,6 @@ export type Project = {
 export const profile = {
   name: 'SETT PAING HTIN',
   title: 'Software Engineer',
-  status: 'OPEN TO SOFTWARE ENGINEERING OPPORTUNITIES',
   photo: '/sett-profile.JPG',
   photoAlt: 'Sett Paing Htin at the coast',
   email: 'settpainghtin03@gmail.com',

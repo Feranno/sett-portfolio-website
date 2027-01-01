@@ -51,7 +51,6 @@ function Header() {
       <div className="header-text">
         {profile.name && <h1 className="name">{profile.name}</h1>}
         {profile.title && <p className="role-title">{profile.title}</p>}
-        {profile.status && <p className="muted">{profile.status}</p>}
         <Intro />
         <div className="links">
           {profile.githubUrl && <IconLink href={profile.githubUrl} label="GitHub"><Github /></IconLink>}
