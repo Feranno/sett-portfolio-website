@@ -96,21 +96,20 @@ h3{font-size:1rem;font-weight:500;color:var(--fg)}
 .card:hover .mark-hover,.card:focus-within .mark-hover{transform:none;opacity:1}
 
 /* Photo frames overlap by 2rem (each gives up 1rem on both sides) and alternate 2deg and -3deg;
-   later frames sit on top. Rows of frames start on the opposite tilt from the row above, so tilts
-   alternate down each column too. Hover straightens a frame and lifts it to 1.1x on two springs
+   later frames sit on top. Hover straightens a frame and lifts it to 1.1x on two springs
    (stiffness 500, damping 25 for the turn; 550 and 30 for the size), sampled into linear().
-   Each breakpoint sets --w and --shape, the photo size at which five frames fill the row. Below
-   40rem --w also shrinks so five frames fit the screen with .5rem to spare on each side: a frame is
-   its photo plus 10px of padding and border, so 5(--w + 10px) - 4 x 2rem = 100vw - 1rem. */
-.photos{--w:min(7rem,calc((100vw + 7rem) / 5 - 10px));--shape:7/8;display:flex;flex-direction:column;align-items:center;margin:0 -1rem;padding-bottom:1rem;overflow:hidden}
-.photo-row{display:flex;justify-content:center;align-items:center}
-.photo{--tilt:2deg;flex:none;margin:1rem -1rem 0;padding:4px;border-radius:.75rem;background:var(--frame);border:1px solid var(--frame-border);overflow:hidden;rotate:var(--tilt);
+   Each breakpoint sets --w and --shape, the photo size that fits five frames in the row, and --row
+   is the width of that row: a frame is its photo plus 10px of padding and border, so five frames
+   overlapped by 2rem span 5(--w + 10px) - 4 x 2rem. On a phone --row is capped at the screen width
+   less .5rem on each side, so no frame runs off the screen. With --n frames each photo shrinks so
+   the row keeps that width: n(x + 10px) - (n - 1)2rem = --row. */
+.photos{--n:5;--w:7rem;--shape:7/8;--row:min(5 * (var(--w) + 10px) - 8rem,100vw - 1rem);display:flex;justify-content:center;align-items:center;margin:0 -1rem;padding-bottom:1rem;overflow:hidden}
+.photo{flex:none;margin:1rem -1rem 0;padding:4px;border-radius:.75rem;background:var(--frame);border:1px solid var(--frame-border);overflow:hidden;rotate:2deg;
 transition:rotate .47s cubic-bezier(.34,1.56,.64,1),scale .42s cubic-bezier(.34,1.56,.64,1);
 transition:rotate .47s linear(0,.054,.185,.36,.538,.705,.847,.961,1.04,1.089,1.114,1.119,1.11,1.094,1.073,1.051,1.032,1.016,1.003,.994,.989,.986,.986,.987,.989,.992,.994,.997,.998,1,1),scale .42s linear(0,.049,.164,.318,.476,.625,.756,.866,.948,1.005,1.043,1.064,1.072,1.07,1.063,1.053,1.041,1.03,1.02,1.012,1.005,1.001,.998,.996,.995,.995,.995,.996,.997,.998,1)}
-.photo:nth-child(even),.photo-row:nth-child(even) .photo{--tilt:-3deg}
-.photo-row:nth-child(even) .photo:nth-child(even){--tilt:2deg}
+.photo:nth-child(even){rotate:-3deg}
 .photo:hover,.photo:focus-visible,.photo:active{rotate:0deg;scale:1.1;z-index:10}
-.photo img,.photo-empty{display:block;width:var(--w);height:auto;aspect-ratio:var(--shape);border-radius:.5rem;object-fit:cover}
+.photo img,.photo-empty{display:block;width:calc((var(--row) + (var(--n) - 1) * 2rem) / var(--n) - 10px);height:auto;aspect-ratio:var(--shape);border-radius:.5rem;object-fit:cover}
 .photo-empty{background:var(--frame-empty)}
 .footer{text-align:center}
 

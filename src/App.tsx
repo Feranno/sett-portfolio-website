@@ -210,25 +210,16 @@ function ProjectGrid() {
   )
 }
 
-/* Five empty frames hold the stack's place until Sett supplies photos. Photos fill rows of at most
-   five, spread evenly (ten make two rows of five), so each frame keeps the size five frames have in
-   one row. A frame takes keyboard focus only once its photo has alt text, so focus never lands on a
-   frame a screen reader cannot name. */
-const perRowMax = 5
-
+/* Five empty frames hold the stack's place until Sett supplies photos. --n tells the stylesheet how
+   many frames share the row. A frame takes keyboard focus only once its photo has alt text, so
+   focus never lands on a frame a screen reader cannot name. */
 function PhotoStack() {
   const slots = photos.length > 0 ? photos : [null, null, null, null, null]
-  const perRow = Math.ceil(slots.length / Math.ceil(slots.length / perRowMax))
-  const rows = Array.from({ length: Math.ceil(slots.length / perRow) }, (_, r) => slots.slice(r * perRow, (r + 1) * perRow))
   return (
-    <section className="photos" aria-hidden={photos.length === 0}>
-      {rows.map((row, r) => (
-        <div className="photo-row" key={r}>
-          {row.map((ph, i) => (
-            <div className="photo" key={ph?.src ?? i} tabIndex={ph?.alt ? 0 : undefined}>
-              {ph ? <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} /> : <div className="photo-empty" />}
-            </div>
-          ))}
+    <section className="photos" aria-hidden={photos.length === 0} style={{ '--n': slots.length } as React.CSSProperties}>
+      {slots.map((ph, i) => (
+        <div className="photo" key={ph?.src ?? i} tabIndex={ph?.alt ? 0 : undefined}>
+          {ph ? <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} /> : <div className="photo-empty" />}
         </div>
       ))}
     </section>
