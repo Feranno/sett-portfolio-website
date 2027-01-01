@@ -1,149 +1,102 @@
-import { useEffect, useState } from 'react'
-import { Github, Linkedin, List, Mail, Moon, Rewind, SquareArrowOutUpRight, Sun } from 'lucide-react'
-import { about, experiences, games, hero, projects, site, skills, work } from './content'
+import { useEffect, useRef, useState } from 'react'
+import { Github, Linkedin, Mail, Moon, SquareArrowOutUpRight, Sun } from 'lucide-react'
+import { footer, headings, now, photos, previously, profile, projects, type Project, type Role } from './content'
 
-
-function Btn({ href, tip, tone, children, onClick }: { href: string; tip: string; tone?: string; children: React.ReactNode; onClick?: (e: React.MouseEvent) => void }) {
+function IconLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   const external = href.startsWith('http')
   return (
-    <a className={`btn ${tone ? `c-${tone}` : ''}`} href={href} data-tip={tip} aria-label={tip} onClick={onClick} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+    <a className="icon-link" href={href} aria-label={label} title={label} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}>
       {children}
     </a>
   )
 }
 
-function Media({ src, alt }: { src: string; alt: string }) {
+function Header() {
   return (
-    <div className="media">
-      <img src={src} alt={alt} draggable={false} loading="lazy" />
-    </div>
-  )
-}
-
-/* Year for each dated item: the year its public GitHub repository was created. FinQuantum has no public date. */
-type Entry = { id: string; kind: 'exp' | 'proj' | 'game'; i: number }
-const groups: { id: string; heading: string; entries: Entry[] }[] = [
-  { id: 'ongoing', heading: 'Ongoing', entries: [{ id: 'meta', kind: 'exp', i: 0 }, { id: 'ai-reliability-lab', kind: 'proj', i: 0 }] },
-  { id: '2026', heading: '2026', entries: [{ id: 'abyss-dive', kind: 'game', i: 3 }, { id: 'canyon-wolf-rescue', kind: 'game', i: 4 }] },
-  { id: '2025', heading: '2025', entries: [{ id: 'midnight-heist', kind: 'game', i: 1 }, { id: 'cosmic-critter-rescue', kind: 'game', i: 0 }, { id: 'echoes-of-verdant-sky', kind: 'game', i: 2 }] },
-  { id: 'earlier', heading: 'Earlier', entries: [{ id: 'finquantum-dashboard', kind: 'exp', i: 1 }] },
-]
-
-const title = (e: Entry) => (e.kind === 'exp' ? experiences[e.i].company : e.kind === 'proj' ? projects[e.i].name : games[e.i].title)
-
-const spyItems: { id: string; label: string; year?: boolean }[] = [
-  { id: 'summary', label: 'Summary' },
-  ...groups.flatMap((g) => [{ id: g.id, label: g.heading, year: true }, ...g.entries.map((e) => ({ id: e.id, label: title(e) }))]),
-]
-
-function Card({ e }: { e: Entry }) {
-  if (e.kind === 'exp') {
-    const x = experiences[e.i]
-    return (
-      <div className="card" id={e.id}>
-        <h1>{x.company}<div className="subtitle">{x.date ?? x.category}</div></h1>
-        {x.date && <p className="muted">{x.category}</p>}
-        <p>{x.summary}</p>
-        <ul className="points">{x.points.map((pt) => <li key={pt}>{pt}</li>)}</ul>
-        <p className="muted">{x.stack.join(' · ')}</p>
-        {x.nda && <p className="muted">{work.signedNda}</p>}
-      </div>
-    )
-  }
-  if (e.kind === 'proj') {
-    const x = projects[e.i]
-    return (
-      <div className="card" id={e.id}>
-        <h1>{x.name}<div className="subtitle">{x.status}</div></h1>
-        <Media src={x.image} alt={`${x.name} ${work.screenshotAltSuffix}`} />
-        <p>{x.description}</p>
-        <ul className="points">{x.details.map((d) => <li key={d}>{d}</li>)}</ul>
-        <p className="muted">{x.stack.join(' · ')}</p>
-        {x.codeUrl && <div className="actions"><Btn href={x.codeUrl} tip={work.code} tone="github"><Github /></Btn></div>}
-      </div>
-    )
-  }
-  const g = games[e.i]
-  return (
-    <div className="card" id={e.id}>
-      <h1>{g.title}{g.stack.length > 0 && <div className="subtitle">{g.stack.join(' · ')}</div>}</h1>
-      <Media src={g.image} alt={g.title} />
-      {g.description && <p>{g.description}</p>}
-      <div className="actions">
-        <Btn href={g.playUrl} tip={work.play} tone="visit"><SquareArrowOutUpRight /></Btn>
-        <Btn href={g.codeUrl} tip={work.code} tone="github"><Github /></Btn>
-      </div>
-    </div>
-  )
-}
-
-function Portfolio({ go }: { go: (p: string) => (e: React.MouseEvent) => void }) {
-  const [current, setCurrent] = useState('summary')
-  useEffect(() => {
-    const onScroll = () => {
-      const line = window.innerHeight * 0.4
-      let found = spyItems[0].id
-      for (const it of spyItems) {
-        const el = document.getElementById(it.id)
-        if (el && el.getBoundingClientRect().top <= line) found = it.id
-      }
-      setCurrent(found)
-    }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-  return (
-    <div className="page">
-      <a className="btn fixed-btn back-btn" href="/" data-tip="Home" aria-label="Home" onClick={go('/')}><Rewind /></a>
-      <ul className="spy" aria-label="Sections">
-        {spyItems.map((it) => (
-          <li key={it.id} className={`${it.year ? 'year' : ''} ${current === it.id ? 'current' : ''}`}>
-            <a className="underline-link" href={`#${it.id}`}>{it.label}</a>
-          </li>
-        ))}
-      </ul>
-      <div className="content">
-        <h1 className="title gradient">Portfolio</h1>
-        <div className="card" id="summary">
-          <p>{hero.intro}</p>
+    <header className="header">
+      <div className="header-text">
+        {profile.name && <h1 className="name">{profile.name}</h1>}
+        {profile.title && <p className="lead">{profile.title}</p>}
+        {profile.status && <p className="muted">{profile.status}</p>}
+        <div className="links">
+          {profile.githubUrl && <IconLink href={profile.githubUrl} label="GitHub"><Github /></IconLink>}
+          {profile.linkedinUrl && <IconLink href={profile.linkedinUrl} label="LinkedIn"><Linkedin /></IconLink>}
+          {profile.email && <IconLink href={`mailto:${profile.email}`} label="Email"><Mail /></IconLink>}
         </div>
-        {groups.map((g) => (
-          <section key={g.id}>
-            <h1 className="section-title" id={g.id}>{g.heading}</h1>
-            {g.entries.map((e) => <Card key={e.id} e={e} />)}
-          </section>
-        ))}
       </div>
-    </div>
+      <div className="avatar">{profile.photo && <img src={profile.photo} alt={profile.photoAlt} draggable={false} />}</div>
+    </header>
   )
 }
 
-function Home({ go }: { go: (p: string) => (e: React.MouseEvent) => void }) {
+function RoleRow({ r }: { r: Role }) {
   return (
-    <div className="page home">
-      <div className="card home-card">
-        <div className="home-text">
-          <div className="intro">
-            <p>{hero.intro}</p>
-            <p>{about.body[0]}</p>
-            <p className="muted">{hero.basedIn} · {hero.education}</p>
-            <p className="muted">{skills.flatMap((s) => s.items).join(' · ')}</p>
-          </div>
-          <ul className="row">
-            <Btn href={site.githubUrl} tip="GitHub" tone="github"><Github /></Btn>
-            <Btn href={site.linkedinUrl} tip="LinkedIn" tone="linkedin"><Linkedin /></Btn>
-            <Btn href={`mailto:${site.email}`} tip="Email" tone="mail"><Mail /></Btn>
-            <Btn href="/portfolio" tip="Portfolio" onClick={go('/portfolio')}><List /></Btn>
-          </ul>
-        </div>
-        <img className="home-photo" src="/sett-profile.JPG" alt={hero.photoAlt} draggable={false} />
+    <li className="role-row">
+      <div className="logo-box">{r.logo && <img src={r.logo} alt="" />}</div>
+      <div className="role-text">
+        <span className="role-place">{r.place}</span>
+        {r.role && <span className="muted">{r.role}</span>}
+        {r.nda && <span className="muted">{headings.signedNda}</span>}
       </div>
-    </div>
+      {r.date && <span className="muted role-date">{r.date}</span>}
+    </li>
   )
 }
 
-/* index.html applies a saved light choice before the first paint; this button reads it from <html> and saves each press. */
+function RoleList({ id, heading, rows }: { id: string; heading: string; rows: Role[] }) {
+  if (rows.length === 0) return null
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      <ul className="role-list">{rows.map((r) => <RoleRow key={r.place} r={r} />)}</ul>
+    </section>
+  )
+}
+
+function ProjectCard({ p }: { p: Project }) {
+  const video = useRef<HTMLVideoElement>(null)
+  const meta = [p.role || p.category, p.ongoing ? headings.ongoing : p.year].filter(Boolean).join(' · ')
+  return (
+    <li
+      className="card"
+      onMouseEnter={() => video.current?.play().catch(() => {})}
+      onMouseLeave={() => video.current?.pause()}
+    >
+      <div className="media">
+        {p.image && <img src={p.image} alt={p.title} draggable={false} loading="lazy" />}
+        {p.video && <video ref={video} src={p.video} muted loop playsInline preload="none" />}
+      </div>
+      <div className="card-head">
+        <div className="logo-box small">{p.logo && <img src={p.logo} alt="" />}</div>
+        <div>
+          <h3>{p.title}</h3>
+          {meta && <p className="muted">{meta}</p>}
+        </div>
+      </div>
+      {p.line && <p>{p.line}</p>}
+      {p.details.length > 0 && <ul className="points">{p.details.map((d) => <li key={d}>{d}</li>)}</ul>}
+      {p.stack.length > 0 && <p className="muted">{p.stack.join(' · ')}</p>}
+      {(p.liveUrl || p.codeUrl) && (
+        <div className="links">
+          {p.liveUrl && <IconLink href={p.liveUrl} label={headings.play}><SquareArrowOutUpRight /></IconLink>}
+          {p.codeUrl && <IconLink href={p.codeUrl} label={headings.code}><Github /></IconLink>}
+        </div>
+      )}
+    </li>
+  )
+}
+
+/* Three empty boxes hold the strip's place until Sett supplies photos. */
+function PhotoStrip() {
+  const slots = photos.length > 0 ? photos : [null, null, null]
+  return (
+    <section className="strip" aria-hidden={photos.length === 0}>
+      {slots.map((ph, i) => <div className="strip-item" key={ph?.src ?? i}>{ph && <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} />}</div>)}
+    </section>
+  )
+}
+
+/* index.html applies the saved or OS theme before the first paint; this button reads it from <html> and saves each press. */
 function ThemeToggle() {
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
   useEffect(() => {
@@ -159,32 +112,27 @@ function ThemeToggle() {
     try { localStorage.setItem('theme', next ? 'light' : 'dark') } catch {}
   }
   return (
-    <button type="button" className="btn fixed-btn theme-toggle" aria-label="Light mode" aria-pressed={light} onClick={toggle}>
+    <button type="button" className="theme-toggle" aria-label="Light mode" aria-pressed={light} onClick={toggle}>
       {light ? <Moon /> : <Sun />}
     </button>
   )
 }
 
 export default function App() {
-  const [path, setPath] = useState(location.pathname)
-
-  useEffect(() => {
-    const onPop = () => setPath(location.pathname)
-    window.addEventListener('popstate', onPop)
-    return () => window.removeEventListener('popstate', onPop)
-  }, [])
-
-  const go = (p: string) => (e: React.MouseEvent) => {
-    e.preventDefault()
-    history.pushState(null, '', p)
-    setPath(p)
-    window.scrollTo(0, 0)
-  }
-
   return (
     <>
       <ThemeToggle />
-      {path.replace(/\/$/, '') === '/portfolio' ? <Portfolio go={go} /> : <Home go={go} />}
+      <main className="page">
+        <Header />
+        <RoleList id="now" heading={headings.now} rows={now} />
+        <RoleList id="previously" heading={headings.previously} rows={previously} />
+        <section aria-labelledby="projects">
+          <h2 id="projects">{headings.projects}</h2>
+          <ul className="cards">{projects.map((p) => <ProjectCard key={p.title} p={p} />)}</ul>
+        </section>
+        <PhotoStrip />
+        <footer className="footer muted">{footer.line}{footer.year}</footer>
+      </main>
     </>
   )
 }
