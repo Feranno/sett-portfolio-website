@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Github, Linkedin, List, Mail, Rewind, SquareArrowOutUpRight } from 'lucide-react'
+import { Github, Linkedin, List, Mail, Moon, Rewind, SquareArrowOutUpRight, Sun } from 'lucide-react'
 import { about, experiences, games, hero, projects, site, skills, work } from './content'
 
 
@@ -143,6 +143,28 @@ function Home({ go }: { go: (p: string) => (e: React.MouseEvent) => void }) {
   )
 }
 
+/* index.html applies a saved light choice before the first paint; this button reads it from <html> and saves each press. */
+function ThemeToggle() {
+  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light')
+  useEffect(() => {
+    const root = document.documentElement
+    if (light) root.dataset.theme = 'light'
+    else delete root.dataset.theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim())
+  }, [light])
+  const toggle = () => {
+    const next = !light
+    setLight(next)
+    // Storage throws when the browser blocks site data; the theme still switches for this visit.
+    try { localStorage.setItem('theme', next ? 'light' : 'dark') } catch {}
+  }
+  return (
+    <button type="button" className="btn fixed-btn theme-toggle" aria-label="Light mode" aria-pressed={light} onClick={toggle}>
+      {light ? <Moon /> : <Sun />}
+    </button>
+  )
+}
+
 export default function App() {
   const [path, setPath] = useState(location.pathname)
 
@@ -161,6 +183,7 @@ export default function App() {
 
   return (
     <>
+      <ThemeToggle />
       {path.replace(/\/$/, '') === '/portfolio' ? <Portfolio go={go} /> : <Home go={go} />}
     </>
   )
