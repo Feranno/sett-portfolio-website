@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react'
+import { Github, Linkedin, Moon, Sun } from 'lucide-react'
 import { footer, headings, intro, now, photos, previously, profile, projects, type Project, type Role } from './content'
 
 function CornerArrow({ className }: { className?: string }) {
@@ -56,7 +56,6 @@ function Header() {
         <div className="links">
           {profile.githubUrl && <IconLink href={profile.githubUrl} label="GitHub"><Github /></IconLink>}
           {profile.linkedinUrl && <IconLink href={profile.linkedinUrl} label="LinkedIn"><Linkedin /></IconLink>}
-          {profile.email && <IconLink href={`mailto:${profile.email}`} label="Email"><Mail /></IconLink>}
         </div>
       </div>
       <div className="avatar">{profile.photo && <img src={profile.photo} alt={profile.photoAlt} draggable={false} />}</div>
@@ -255,9 +254,11 @@ export default function App() {
       <ThemeToggle />
       <main className="page">
         <Header />
-        <RoleList id="now" heading={headings.now} rows={now} />
-        <RoleList id="previously" heading={headings.previously} rows={previously} />
-        <section aria-labelledby="projects">
+        <div className="roles">
+          <RoleList id="now" heading={headings.now} rows={now} />
+          <RoleList id="previously" heading={headings.previously} rows={previously} />
+        </div>
+        <section className="work" aria-labelledby="projects">
           <h2 id="projects">{headings.projects}</h2>
           <ProjectGrid />
         </section>
