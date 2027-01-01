@@ -10,7 +10,9 @@ export type Role = {
 
 /* Cards show only `line` under the title row; each `line` fits in two lines on a desktop screen.
    `details` and `stack` stay as Sett wrote them and are not rendered.
-   `slug` names the card's clip files: public/montages/<slug>.mp4 and its poster <slug>.jpg. */
+   `slug` names the card's clip files: public/montages/<slug>.mp4 and its poster <slug>.jpg.
+   A clip loops while its card is active, unless `clipOnce` is set: then it plays one time and the
+   card goes back to its poster. */
 export type Project = {
   slug: string
   title: string
@@ -25,6 +27,7 @@ export type Project = {
   logo: string
   liveUrl: string
   codeUrl: string
+  clipOnce: boolean
 }
 
 export const profile = {
@@ -90,7 +93,7 @@ export const previously: Role[] = [
   },
 ]
 
-const empty = { role: '', line: '', details: [] as string[], logo: '', liveUrl: '', ongoing: false }
+const empty = { role: '', line: '', details: [] as string[], logo: '', liveUrl: '', ongoing: false, clipOnce: false }
 
 export const projects: Project[] = [
   {
@@ -159,6 +162,7 @@ export const projects: Project[] = [
     image: '/games/cosmic-critter-rescue.jpg',
     liveUrl: 'https://settpainghtin.github.io/Cosmic-Critter-Rescue/',
     codeUrl: 'https://github.com/SettPaingHtin/Cosmic-Critter-Rescue',
+    clipOnce: true,
   },
   {
     ...empty,
