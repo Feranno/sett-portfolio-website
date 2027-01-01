@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Github, Linkedin, Mail, Moon, Sun } from 'lucide-react'
-import { footer, headings, now, photos, previously, profile, projects, type Project, type Role } from './content'
+import { footer, headings, intro, now, photos, previously, profile, projects, type Project, type Role } from './content'
 
 function CornerArrow({ className }: { className?: string }) {
   return (
@@ -30,6 +30,21 @@ function IconLink({ href, label, children }: { href: string; label: string; chil
   )
 }
 
+function Intro() {
+  const last = intro.paragraphs.length - 1
+  if (last < 0) return null
+  return (
+    <div className="intro">
+      {intro.paragraphs.map((text, i) => (
+        <p key={i}>
+          {text}
+          {i === last && intro.contact && <> <code className="contact">{intro.contact}</code>{intro.contactEnd}</>}
+        </p>
+      ))}
+    </div>
+  )
+}
+
 function Header() {
   return (
     <header className="header">
@@ -37,6 +52,7 @@ function Header() {
         {profile.name && <h1 className="name">{profile.name}</h1>}
         {profile.title && <p className="role-title">{profile.title}</p>}
         {profile.status && <p className="muted">{profile.status}</p>}
+        <Intro />
         <div className="links">
           {profile.githubUrl && <IconLink href={profile.githubUrl} label="GitHub"><Github /></IconLink>}
           {profile.linkedinUrl && <IconLink href={profile.linkedinUrl} label="LinkedIn"><Linkedin /></IconLink>}

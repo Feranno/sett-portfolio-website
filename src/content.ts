@@ -39,6 +39,18 @@ export const profile = {
   resumeUrl: '',
 }
 
+/* The contact address is written as a string expression in code type and is not a mailto link,
+   so it sits apart from the last paragraph's words and the page joins them. */
+export const intro = {
+  paragraphs: [
+    "Hey! I'm Danny.",
+    "I recently graduated from UCSC as part of its class of 2026. I'm an avid programmer and car enthusiast.",
+    "Right now, I'm working on Robotics Manufacturing in Burlingame, CA. If you're in the area and want to grab a coffee together, feel free to reach out! You can contact me at",
+  ],
+  contact: '"settpainghtin03" ^ "@gmail.com"',
+  contactEnd: '.',
+}
+
 export const headings = {
   now: 'Now',
   previously: 'Previously',

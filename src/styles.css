@@ -28,6 +28,11 @@ h3{font-size:1rem;font-weight:500;color:var(--fg)}
    390px screen and 23.2vw wide from 768px up (296.95 x 396.16px at 1280px). */
 .avatar{flex:none;width:280px;aspect-ratio:280/373.53;border-radius:.9rem;overflow:hidden;background:var(--surface)}
 
+.intro{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem;font-size:1rem;line-height:1.5rem;color:var(--text)}
+/* Sized like a reference site's inline code (monospace at 90%, 2px 4px padding, 4px corners) in this
+   site's own colors; nowrap keeps the expression on one line. */
+.contact{font-family:"Fira Code","Fira Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:90%;padding:2px 4px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:var(--fg);white-space:nowrap}
+
 /* Social links rest at a slight tilt and straighten on hover, with their name above them. */
 .links{display:flex;gap:.5rem;margin-top:.5rem}
 .icon-face,.theme-toggle{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);color:var(--fg)}
@@ -106,6 +111,6 @@ transition:rotate .47s linear(0,.054,.185,.36,.538,.705,.847,.961,1.04,1.089,1.1
 }
 @media (max-width:47.99rem){
   .header{flex-direction:column-reverse}
-  .role-row{font-size:.875rem;line-height:1.25rem}
+  .role-row,.intro{font-size:.875rem;line-height:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
