@@ -186,6 +186,10 @@ export const photos: { src: string; alt: string }[] = [
   { src: '/photos/running-drills.jpg', alt: '' },
   { src: '/photos/miata-03.jpg', alt: '' },
   { src: '/photos/dash-jesus.jpg', alt: '' },
+  { src: '/photos/danny-polaroid.jpg', alt: '' },
+  { src: '/photos/golden-retriever.jpg', alt: '' },
+  { src: '/photos/formula-sae-sunset.jpg', alt: '' },
+  { src: '/photos/church-car-meet.jpg', alt: '' },
 ]
 
 export const footer = {
