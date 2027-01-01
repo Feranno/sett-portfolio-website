@@ -211,13 +211,15 @@ function ProjectGrid() {
   )
 }
 
-/* Five empty frames hold the stack's place until Sett supplies photos. */
+/* Five empty frames hold the stack's place until Sett supplies photos. --n tells the stylesheet how
+   many frames share the row. A frame takes keyboard focus only once its photo has alt text, so
+   focus never lands on a frame a screen reader cannot name. */
 function PhotoStack() {
   const slots = photos.length > 0 ? photos : [null, null, null, null, null]
   return (
-    <section className="photos" aria-hidden={photos.length === 0}>
+    <section className="photos" aria-hidden={photos.length === 0} style={{ '--n': slots.length } as React.CSSProperties}>
       {slots.map((ph, i) => (
-        <div className="photo" key={ph?.src ?? i} tabIndex={ph ? 0 : undefined}>
+        <div className="photo" key={ph?.src ?? i} tabIndex={ph?.alt ? 0 : undefined}>
           {ph ? <img src={ph.src} alt={ph.alt} loading="lazy" draggable={false} /> : <div className="photo-empty" />}
         </div>
       ))}
