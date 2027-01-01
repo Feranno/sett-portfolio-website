@@ -162,7 +162,15 @@ export const projects: Project[] = [
   },
 ]
 
-export const photos: { src: string; alt: string }[] = []
+/* The stack draws these in order, later photos on top. Each `src` is a 416 x 512 crop in public/photos. */
+export const photos: { src: string; alt: string }[] = [
+  { src: '/photos/race-suit.jpg', alt: '' },
+  { src: '/photos/shaka.jpg', alt: '' },
+  { src: '/photos/number-87.jpg', alt: '' },
+  { src: '/photos/running-drills.jpg', alt: '' },
+  { src: '/photos/miata-03.jpg', alt: '' },
+  { src: '/photos/dash-jesus.jpg', alt: '' },
+]
 
 export const footer = {
   line: 'Designed & built with care ',
